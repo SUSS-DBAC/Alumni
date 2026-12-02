@@ -12,12 +12,13 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const typeLabels: Record<string, string> = {
-  thesis: 'DBA Thesis 毕业论文',
-  journal: 'Journal Article 期刊发表',
-  book: 'Book / Case 专著与案例',
-  report: 'Report / Talk 研究报告与讲座',
+const typeLabels: Record<string, { en: string; zh: string }> = {
+  thesis: { en: 'DBA Thesis', zh: '毕业论文' },
+  journal: { en: 'Journal Article', zh: '期刊发表' },
+  book: { en: 'Book / Case', zh: '专著与案例' },
+  report: { en: 'Report / Talk', zh: '研究报告与讲座' },
 };
+const typeLabel = typeLabels[entry.data.type] ?? { en: entry.data.type, zh: entry.data.type };
 ---
 
 <BaseLayout
@@ -26,20 +27,33 @@ const typeLabels: Record<string, string> = {
 >
   <article class="mx-auto max-w-3xl px-4 py-12 md:py-16">
     <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">
-      Knowledge 知识成果 · {typeLabels[entry.data.type] ?? entry.data.type} · {entry.data.year}
+      <span class="lang-en">Knowledge · {typeLabel.en} · {entry.data.year}</span>
+      <span class="lang-zh">知识成果 · {typeLabel.zh} · {entry.data.year}</span>
     </p>
     <h1 class="mt-2 text-3xl font-bold text-brand-950 md:text-4xl">{entry.data.title}</h1>
-    <p class="mt-3 text-sm text-slate-500">Author: {entry.data.author}</p>
+    <p class="mt-3 text-sm text-slate-500">
+      <span class="lang-en">Author: {entry.data.author}</span>
+      <span class="lang-zh">作者：{entry.data.author}</span>
+    </p>
     {entry.data.sample && (
       <p class="mt-4 rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-        <strong>示例占位</strong> — 本条目为示例内容，上线前须经作者同意后替换为真实内容。
+        <span class="lang-en">
+          <strong>Sample placeholder</strong> — this entry is sample content; replace with real
+          content with the author's consent before launch.
+        </span>
+        <span class="lang-zh">
+          <strong>示例占位</strong> — 本条目为示例内容，上线前须经作者同意后替换为真实内容。
+        </span>
       </p>
     )}
     <div class="mt-8 space-y-4 leading-relaxed text-slate-700">
       <Content />
     </div>
     <p class="mt-10">
-      <a href="/knowledge" class="font-semibold text-brand-700 hover:underline">← Back to all knowledge</a>
+      <a href="/knowledge" class="font-semibold text-brand-700 hover:underline">
+        <span class="lang-en">← Back to all knowledge</span>
+        <span class="lang-zh">← 返回全部知识成果</span>
+      </a>
     </p>
   </article>
 </BaseLayout>

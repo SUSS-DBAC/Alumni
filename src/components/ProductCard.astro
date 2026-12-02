@@ -3,9 +3,11 @@ interface Props {
   name: string;
   price: string;
   note?: string;
+  noteEn?: string;
+  noteZh?: string;
 }
 
-const { name, price, note } = Astro.props;
+const { name, price, note, noteEn, noteZh } = Astro.props;
 ---
 
 <article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -18,10 +20,26 @@ const { name, price, note } = Astro.props;
     class="aspect-[4/3] w-full object-cover"
   />
   <div class="p-5">
-    <span class="rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-900">示例占位</span>
+    <span class="rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-900">
+      <span class="lang-en">Sample</span>
+      <span class="lang-zh">示例占位</span>
+    </span>
     <h3 class="mt-2 text-lg font-bold text-brand-950">{name}</h3>
-    <p class="mt-1 text-sm font-semibold text-brand-700">Price: {price}</p>
-    {note && <p class="mt-2 text-sm leading-relaxed text-slate-600">{note}</p>}
-    <p class="mt-3 text-sm text-slate-500">请联系秘书处确认购买。No online ordering, cart or payment.</p>
+    <p class="mt-1 text-sm font-semibold text-brand-700">
+      <span class="lang-en">Price: {price}</span>
+      <span class="lang-zh">价格：{price}</span>
+    </p>
+    {
+      (noteEn ?? note) && (
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          <span class="lang-en">{noteEn ?? note}</span>
+          <span class="lang-zh">{noteZh ?? note}</span>
+        </p>
+      )
+    }
+    <p class="mt-3 text-sm text-slate-500">
+      <span class="lang-en">Contact the Secretariat to confirm your purchase. No online ordering, cart or payment.</span>
+      <span class="lang-zh">请联系秘书处确认购买。本站不设在线下单、购物车与在线支付。</span>
+    </p>
   </div>
 </article>

@@ -1,15 +1,35 @@
 ---
 interface Props {
-  eyebrow?: string;
-  title: string;
-  intro?: string;
+  eyebrowEn?: string;
+  eyebrowZh?: string;
+  titleEn: string;
+  titleZh?: string;
+  introEn?: string;
+  introZh?: string;
 }
 
-const { eyebrow, title, intro } = Astro.props;
+const { eyebrowEn, eyebrowZh, titleEn, titleZh, introEn, introZh } = Astro.props;
 ---
 
 <div class="mb-8">
-  {eyebrow && <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">{eyebrow}</p>}
-  <h1 class="mt-2 text-3xl font-bold text-brand-950 md:text-4xl">{title}</h1>
-  {intro && <p class="mt-3 max-w-3xl leading-relaxed text-slate-600">{intro}</p>}
+  {
+    eyebrowEn && (
+      <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">
+        <span class="lang-en">{eyebrowEn}</span>
+        <span class="lang-zh">{eyebrowZh ?? eyebrowEn}</span>
+      </p>
+    )
+  }
+  <h1 class="mt-2 text-3xl font-bold text-brand-950 md:text-4xl">
+    <span class="lang-en">{titleEn}</span>
+    <span class="lang-zh">{titleZh ?? titleEn}</span>
+  </h1>
+  {
+    introEn && (
+      <p class="mt-3 max-w-3xl leading-relaxed text-slate-600">
+        <span class="lang-en">{introEn}</span>
+        <span class="lang-zh">{introZh ?? introEn}</span>
+      </p>
+    )
+  }
 </div>

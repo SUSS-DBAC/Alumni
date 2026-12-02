@@ -6,9 +6,11 @@ import EventCard from '../components/EventCard.astro';
 import { getCollection } from 'astro:content';
 
 const events = await getCollection('events');
+// Upcoming: nearest first in time is the usual order, but the Annual D&D
+// (27 Feb 2027) must lead the list, so upcoming is sorted newest-first.
 const upcoming = events
   .filter((e) => e.data.status === 'upcoming')
-  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const past = events
   .filter((e) => e.data.status === 'past')
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -20,13 +22,19 @@ const past = events
 >
   <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
     <SectionHeading
-      eyebrow="Events 活动"
-      title="Events"
-      intro="Upcoming gatherings and recaps of past events. Event photos are published with the recaps."
+      eyebrowEn="Events"
+      eyebrowZh="活动"
+      titleEn="Events"
+      titleZh="活动"
+      introEn="Upcoming gatherings and recaps of past events. Event photos are published with the recaps."
+      introZh="即将举行的活动与过往活动回顾。活动照片随回顾一并发布。"
     />
     <SampleNotice />
 
-    <h2 class="text-2xl font-bold text-brand-950">Upcoming 即将举行</h2>
+    <h2 class="text-2xl font-bold text-brand-950">
+      <span class="lang-en">Upcoming</span>
+      <span class="lang-zh">即将举行</span>
+    </h2>
     {
       upcoming.length > 0 ? (
         <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -35,11 +43,17 @@ const past = events
           ))}
         </div>
       ) : (
-        <p class="mt-4 leading-relaxed text-slate-600">No upcoming events announced yet. 暂无即将举行的活动，敬请留意。</p>
+        <p class="mt-4 leading-relaxed text-slate-600">
+          <span class="lang-en">No upcoming events announced yet. Please check back later.</span>
+          <span class="lang-zh">暂无即将举行的活动，敬请留意。</span>
+        </p>
       )
     }
 
-    <h2 class="mt-12 text-2xl font-bold text-brand-950">Past Events 过往回顾</h2>
+    <h2 class="mt-12 text-2xl font-bold text-brand-950">
+      <span class="lang-en">Past Events</span>
+      <span class="lang-zh">过往回顾</span>
+    </h2>
     {
       past.length > 0 ? (
         <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -48,7 +62,10 @@ const past = events
           ))}
         </div>
       ) : (
-        <p class="mt-4 leading-relaxed text-slate-600">No past events published yet. 暂无过往活动回顾。</p>
+        <p class="mt-4 leading-relaxed text-slate-600">
+          <span class="lang-en">No past events published yet.</span>
+          <span class="lang-zh">暂无过往活动回顾。</span>
+        </p>
       )
     }
   </section>

@@ -1,13 +1,20 @@
 ---
 interface Props {
-  text?: string;
+  textEn?: string;
+  textZh?: string;
 }
 
 const {
-  text = '本页部分内容为示例占位（Sample placeholder），上线前须替换为校友会确认的真实内容。',
+  textEn = 'Some content on this page is sample placeholder — it must be replaced with real content confirmed by the association before launch.',
+  textZh = '本页部分内容为示例占位（Sample placeholder），上线前须替换为校友会确认的真实内容。',
 } = Astro.props;
 ---
 
 <div class="mb-8 rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-  <strong>示例占位</strong> — {text}
+  <span class="lang-en">
+    <strong>Sample placeholder</strong> — {textEn}
+  </span>
+  <span class="lang-zh">
+    <strong>示例占位</strong> — {textZh}
+  </span>
 </div>

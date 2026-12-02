@@ -9,40 +9,62 @@ import SectionHeading from '../components/SectionHeading.astro';
 >
   <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
     <SectionHeading
-      eyebrow="Contact 联系我们"
-      title="Contact Us 联系我们"
-      intro="We look forward to hearing from SUSS DBA alumni and friends."
+      eyebrowEn="Contact"
+      eyebrowZh="联系我们"
+      titleEn="Contact Us"
+      titleZh="联系我们"
+      introEn="We look forward to hearing from SUSS DBA alumni and friends."
+      introZh="期待听到 SUSS DBA 校友与各界朋友的声音。"
     />
 
     <div class="grid gap-6 md:grid-cols-2">
       <div class="rounded-xl border border-slate-200 p-6">
-        <h2 class="text-xl font-bold text-brand-950">Email 邮箱</h2>
+        <h2 class="text-xl font-bold text-brand-950">
+          <span class="lang-en">Email</span>
+          <span class="lang-zh">邮箱</span>
+        </h2>
         <p class="mt-3 leading-relaxed text-slate-600">
           <a class="font-semibold text-brand-700 underline" href="mailto:sussdba@gmail.com">sussdba@gmail.com</a>
         </p>
-        <h2 class="mt-8 text-xl font-bold text-brand-950">Secretariat 秘书处</h2>
-        <p class="mt-3 leading-relaxed text-slate-600">秘书处联系人 [待确认]。</p>
+        <h2 class="mt-8 text-xl font-bold text-brand-950">
+          <span class="lang-en">Secretariat</span>
+          <span class="lang-zh">秘书处</span>
+        </h2>
+        <p class="mt-3 leading-relaxed text-slate-600">
+          <span class="lang-en">Secretariat contact [待确认].</span>
+          <span class="lang-zh">秘书处联系人 [待确认]。</span>
+        </p>
       </div>
       <div class="rounded-xl border border-slate-200 p-6">
-        <h2 class="text-xl font-bold text-brand-950">Address 学校地址</h2>
+        <h2 class="text-xl font-bold text-brand-950">
+          <span class="lang-en">Address</span>
+          <span class="lang-zh">学校地址</span>
+        </h2>
         <p class="mt-3 leading-relaxed text-slate-600">
           463 Clementi Road<br />
           Singapore 599494
         </p>
-        <h2 class="mt-8 text-xl font-bold text-brand-950">Links 相关链接</h2>
+        <h2 class="mt-8 text-xl font-bold text-brand-950">
+          <span class="lang-en">Links</span>
+          <span class="lang-zh">相关链接</span>
+        </h2>
         <ul class="mt-3 space-y-2 text-slate-600">
           <li>
             <a class="font-semibold text-brand-700 underline" href="https://www.suss.edu.sg">SUSS — Singapore University of Social Sciences</a>
           </li>
           <li>
-            <a class="font-semibold text-brand-700 underline" href="https://www.suss.edu.sg">DBA Programme page [待确认]</a>
+            <a class="font-semibold text-brand-700 underline" href="https://www.suss.edu.sg">
+              <span class="lang-en">DBA Programme page [待确认]</span>
+              <span class="lang-zh">DBA 课程页 [待确认]</span>
+            </a>
           </li>
         </ul>
       </div>
     </div>
 
     <p class="mt-8 max-w-3xl text-sm leading-relaxed text-slate-500">
-      在线留言表单可后补，本期暂不提供。An online enquiry form may be added later.
+      <span class="lang-en">An online enquiry form may be added later.</span>
+      <span class="lang-zh">在线留言表单可后补，本期暂不提供。</span>
     </p>
   </section>
 </BaseLayout>

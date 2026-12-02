@@ -1,0 +1,28 @@
+---
+title: 'Annual D&D'
+date: 2027-02-27
+location: 'Qian Xi (Farrer Park) Restaurant, Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664'
+status: upcoming
+excerpt: 'Save the date — the SUSS DBAC Annual Dinner & Dance on Saturday, 27 February 2027 at Qian Xi (Farrer Park) Restaurant. 正式邀请函及报名详情将于稍后公布。'
+image: '/images/annual-dnd-2027.jpg'
+---
+
+<div class="lang-en">
+
+![Annual D&D poster](/images/annual-dnd-2027.jpg)
+
+Save the date! SUSS DBAC will hold its Annual Dinner & Dance on **Saturday, 27 February 2027** at **Qian Xi (Farrer Park) Restaurant**, Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664 — near Farrer Park MRT.
+
+Formal invitation and registration details to follow. Please stay tuned, or email sussdba@gmail.com for enquiries.
+
+</div>
+
+<div class="lang-zh">
+
+![年度晚宴海报](/images/annual-dnd-2027.jpg)
+
+敬请留意！SUSS DBAC 年度晚宴将于 **2027年2月27日（星期六）** 在 **千禧楼（花拉公园）** 举行，地址：Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664，靠近花拉公园地铁站。
+
+正式邀请函及报名详情将于稍后公布，敬请留意。如有疑问，请发邮件至 sussdba@gmail.com 咨询。
+
+</div>

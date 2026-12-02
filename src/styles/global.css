@@ -16,3 +16,13 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Bilingual toggle: only the active language's content is shown.
+   Set via the `data-lang` attribute on <html> (see BaseLayout). */
+html[data-lang='zh'] .lang-en {
+  display: none;
+}
+
+html[data-lang='en'] .lang-zh {
+  display: none;
+}

@@ -13,9 +13,18 @@ const canonical = new URL(Astro.url.pathname, 'https://sussdba.org').toString();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Apply the saved language before first paint to avoid a flash of the wrong language. -->
+    <script is:inline>
+      try {
+        var savedLang = localStorage.getItem('dbac-lang');
+        var lang = savedLang === 'zh' || savedLang === 'en' ? savedLang : 'en';
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+      } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />

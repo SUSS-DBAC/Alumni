@@ -12,6 +12,7 @@ const events = defineCollection({
     location: z.string().optional(),
     status: z.enum(['upcoming', 'past']).default('past'),
     excerpt: z.string().optional(),
+    image: z.string().optional(),
     sample: z.boolean().optional(),
   }),
 });

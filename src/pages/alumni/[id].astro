@@ -19,7 +19,10 @@ const { Content } = await render(entry);
   description={entry.data.excerpt ?? entry.data.name}
 >
   <article class="mx-auto max-w-3xl px-4 py-12 md:py-16">
-    <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">Alumni 校友风采</p>
+    <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">
+      <span class="lang-en">Alumni</span>
+      <span class="lang-zh">校友风采</span>
+    </p>
     <div class="mt-4 flex flex-col gap-6 md:flex-row">
       <img
         src="/images/placeholder.svg"
@@ -32,22 +35,46 @@ const { Content } = await render(entry);
       <div>
         <h1 class="text-3xl font-bold text-brand-950">{entry.data.name}</h1>
         <p class="mt-2 text-slate-500">
-          {entry.data.cohort ? `Cohort ${entry.data.cohort}` : 'Cohort [待确认]'}
-          {entry.data.role ? ` · ${entry.data.role}` : ' · 单位与职务 [待确认]'}
+          <span class="lang-en">Cohort {entry.data.cohort ? entry.data.cohort : '[待确认]'}</span>
+          <span class="lang-zh">届别 {entry.data.cohort ? entry.data.cohort : '[待确认]'}</span>
+          {entry.data.role ? ` · ${entry.data.role}` : ''}
+          {!entry.data.role && (
+            <>
+              <span class="lang-en"> · Organisation and role [待确认]</span>
+              <span class="lang-zh"> · 单位与职务 [待确认]</span>
+            </>
+          )}
         </p>
-        {entry.data.thesis && <p class="mt-2 text-slate-600">Thesis: {entry.data.thesis}</p>}
+        {
+          entry.data.thesis && (
+            <p class="mt-2 text-slate-600">
+              <span class="lang-en">Thesis: {entry.data.thesis}</span>
+              <span class="lang-zh">毕业论文：{entry.data.thesis}</span>
+            </p>
+          )
+        }
       </div>
     </div>
     {entry.data.sample && (
       <p class="mt-8 rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-        <strong>示例占位</strong> — 本简介为示例内容，不代表真实人物；校友简介须经本人同意后发布，上线前替换为真实内容。
+        <span class="lang-en">
+          <strong>Sample placeholder</strong> — this profile is sample content and does not represent
+          a real person; alumni profiles are published only with the individual's consent. Replace
+          with real content before launch.
+        </span>
+        <span class="lang-zh">
+          <strong>示例占位</strong> — 本简介为示例内容，不代表真实人物；校友简介须经本人同意后发布，上线前替换为真实内容。
+        </span>
       </p>
     )}
     <div class="mt-8 space-y-4 leading-relaxed text-slate-700">
       <Content />
     </div>
     <p class="mt-10">
-      <a href="/alumni" class="font-semibold text-brand-700 hover:underline">← Back to all alumni</a>
+      <a href="/alumni" class="font-semibold text-brand-700 hover:underline">
+        <span class="lang-en">← Back to all alumni</span>
+        <span class="lang-zh">← 返回全部校友</span>
+      </a>
     </p>
   </article>
 </BaseLayout>

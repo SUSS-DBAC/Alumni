@@ -7,6 +7,18 @@ excerpt: '示例校友简介占位：本卡片为示例内容，不代表真实�
 sample: true
 ---
 
+<div class="lang-en">
+
+> **Sample placeholder** — this profile is sample content and does not represent a real person. Alumni profiles are published only with the individual's consent; replace with real content before launch.
+
+One-line introduction [待确认].
+
+</div>
+
+<div class="lang-zh">
+
 > **示例占位** — 本简介为示例内容，不代表真实人物。校友简介须经本人同意后发布，上线前替换为真实内容。
 
 一句话介绍 [待确认]。
+
+</div>

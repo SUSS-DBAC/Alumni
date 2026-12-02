@@ -15,11 +15,17 @@ const years = [...new Set(items.map((i) => i.data.year))].sort((a, b) => b - a);
 >
   <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
     <SectionHeading
-      eyebrow="Knowledge 知识成果"
-      title="Knowledge 成果"
-      intro="DBA theses, journal articles, books, cases, reports and talk summaries — listed by year. Items are published only with the author's consent."
+      eyebrowEn="Knowledge"
+      eyebrowZh="知识成果"
+      titleEn="Knowledge"
+      titleZh="知识成果"
+      introEn="DBA theses, journal articles, books, cases, reports and talk summaries — listed by year. Items are published only with the author's consent."
+      introZh="DBA 毕业论文、期刊发表、专著与案例、研究报告与讲座分享，按年份排列。条目须经作者同意后发布。"
     />
-    <SampleNotice text="本页条目为示例占位；知识成果须经作者同意后发布，上线前替换为真实条目。论文库检索与全文下载为二期功能，本期只做清单。" />
+    <SampleNotice
+      textEn="The entries on this page are sample placeholders; research output is published only with the author's consent and must be replaced with real entries before launch. Searching the thesis library and downloading full texts are phase-two features; this release is a list only."
+      textZh="本页条目为示例占位；知识成果须经作者同意后发布，上线前替换为真实条目。论文库检索与全文下载为二期功能，本期只做清单。"
+    />
     {
       years.map((year) => (
         <div class="mb-10">

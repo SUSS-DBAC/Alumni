@@ -6,14 +6,14 @@ interface Props {
 const { current } = Astro.props;
 
 const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/events', label: 'Events' },
-  { href: '/alumni', label: 'Alumni' },
-  { href: '/knowledge', label: 'Knowledge' },
-  { href: '/donate', label: 'Donate' },
-  { href: '/shop', label: 'Shop' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/', labelEn: 'Home', labelZh: '首页' },
+  { href: '/about', labelEn: 'About', labelZh: '关于我们' },
+  { href: '/events', labelEn: 'Events', labelZh: '活动' },
+  { href: '/alumni', labelEn: 'Alumni', labelZh: '校友风采' },
+  { href: '/knowledge', labelEn: 'Knowledge', labelZh: '知识成果' },
+  { href: '/donate', labelEn: 'Donate', labelZh: '捐赠' },
+  { href: '/shop', labelEn: 'Shop', labelZh: '商城' },
+  { href: '/contact', labelEn: 'Contact', labelZh: '联系我们' },
 ];
 
 const isActive = (href: string) =>
@@ -38,33 +38,43 @@ const isActive = (href: string) =>
                   : 'rounded px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-brand-900'
               }
             >
-              {item.label}
+              <span class="lang-en">{item.labelEn}</span>
+              <span class="lang-zh">{item.labelZh}</span>
             </a>
           ))
         }
       </nav>
-      <button
-        id="menu-button"
-        type="button"
-        class="inline-flex h-10 w-10 items-center justify-center rounded border border-slate-300 text-slate-700 lg:hidden"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        aria-label="Toggle menu"
-      >
-        <svg
-          class="h-5 w-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          aria-hidden="true"
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="lang-toggle rounded border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+          aria-label="Switch language / 切换语言"
         >
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-        </svg>
-      </button>
+          EN | 中文
+        </button>
+        <button
+          id="menu-button"
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded border border-slate-300 text-slate-700 lg:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle menu"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
     <nav id="mobile-menu" class="hidden pb-4 lg:hidden" aria-label="Mobile">
       {
@@ -78,10 +88,18 @@ const isActive = (href: string) =>
                 : 'block rounded px-3 py-2 text-sm text-slate-600 hover:bg-slate-100'
             }
           >
-            {item.label}
+            <span class="lang-en">{item.labelEn}</span>
+            <span class="lang-zh">{item.labelZh}</span>
           </a>
         ))
       }
+      <button
+        type="button"
+        class="lang-toggle mt-2 block rounded border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+        aria-label="Switch language / 切换语言"
+      >
+        EN | 中文
+      </button>
     </nav>
   </div>
 </header>
@@ -92,5 +110,20 @@ const isActive = (href: string) =>
   button?.addEventListener('click', () => {
     const hidden = menu?.classList.toggle('hidden') ?? true;
     button.setAttribute('aria-expanded', String(!hidden));
+  });
+
+  // Bilingual toggle: switch data-lang on <html>, sync <html lang>, persist choice.
+  const setLang = (lang: string) => {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    try {
+      localStorage.setItem('dbac-lang', lang);
+    } catch (e) {}
+  };
+  document.querySelectorAll('.lang-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+      setLang(current === 'zh' ? 'en' : 'zh');
+    });
   });
 </script>
