@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventCard from '../components/EventCard.astro';
+import { getCollection } from 'astro:content';
+
+const events = await getCollection('events');
+const upcoming = events
+  .filter((e) => e.data.status === 'upcoming')
+  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+const past = events
+  .filter((e) => e.data.status === 'past')
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const featured = [...upcoming.slice(0, 1), ...past.slice(0, 2)];
+---
+
+<BaseLayout
+  title="SUSS DBAC | SUSS DBA Alumni Association"
+  description="SUSS DBAC is the alumni association of the SUSS Doctor of Business Administration (DBA) programme — connecting alumni, lifelong learning, growing together."
+>
+  <!-- Screen 1: Hero -->
+  <section class="bg-brand-950 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-20 md:py-28">
+      <p class="text-sm font-bold tracking-widest text-brand-200 uppercase">SUSS DBA Alumni Association</p>
+      <h1 class="mt-4 text-4xl font-bold leading-tight md:text-6xl">SUSS DBAC</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-brand-100 md:text-xl">
+        Connecting SUSS DBA alumni — lifelong learning, growing together.
+      </p>
+      <p class="mt-2 max-w-2xl leading-relaxed text-brand-200">连接 SUSS DBA 校友，终身学习，共同成长。</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href="/events"
+          class="rounded-lg bg-white px-6 py-3 font-semibold text-brand-900 hover:bg-brand-100"
+        >
+          View Events 查看活动
+        </a>
+        <a
+          href="/donate"
+          class="rounded-lg border border-white px-6 py-3 font-semibold text-white hover:bg-white/10"
+        >
+          Support Us 支持校友会
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 2: About summary + President's message excerpt -->
+  <section class="mx-auto max-w-6xl px-4 py-16">
+    <div class="grid gap-10 md:grid-cols-2">
+      <div>
+        <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">About 关于我们</p>
+        <h2 class="mt-2 text-2xl font-bold text-brand-950 md:text-3xl">A community of DBA alumni</h2>
+        <p class="mt-4 leading-relaxed text-slate-600">
+          SUSS DBAC is the alumni association of the Doctor of Business Administration (DBA)
+          programme at the Singapore University of Social Sciences (SUSS). We bring together
+          DBA graduates to share knowledge, support one another's professional growth, and give
+          back to the university community.
+        </p>
+        <p class="mt-3 leading-relaxed text-slate-600">
+          新加坡新跃社科大学 DBA 校友会，连接历届 DBA 毕业生，分享知识、共同成长、回馈母校。
+        </p>
+        <p class="mt-4">
+          <a href="/about" class="font-semibold text-brand-700 hover:underline">More about us →</a>
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-brand-50 p-6">
+        <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">President's Message 会长致辞</p>
+        <div class="mt-4 flex items-center gap-4">
+          <div
+            class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-200 text-sm font-bold text-brand-900"
+          >
+            Photo
+          </div>
+          <div>
+            <p class="font-semibold text-brand-950">会长姓名 [待确认]</p>
+            <p class="text-sm text-slate-500">President, SUSS DBAC [待确认]</p>
+          </div>
+        </div>
+        <p class="mt-4 leading-relaxed text-slate-600 italic">会长致辞摘录 [待确认]。</p>
+        <p class="mt-4">
+          <a href="/about" class="font-semibold text-brand-700 hover:underline">Read the full message →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: Latest events -->
+  <section class="bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">Events 活动</p>
+          <h2 class="mt-2 text-2xl font-bold text-brand-950 md:text-3xl">Latest events</h2>
+        </div>
+        <a href="/events" class="font-semibold text-brand-700 hover:underline">All events →</a>
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {featured.map((entry) => <EventCard entry={entry} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 4: Why join + auto-membership -->
+  <section class="mx-auto max-w-6xl px-4 py-16">
+    <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">Why Join 为什么加入</p>
+    <h2 class="mt-2 text-2xl font-bold text-brand-950 md:text-3xl">Three reasons to stay connected</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <div class="rounded-xl border border-slate-200 p-6">
+        <h3 class="text-lg font-bold text-brand-950">Network 人脉网络</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Stay connected with DBA graduates across industries and cohorts.
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 p-6">
+        <h3 class="text-lg font-bold text-brand-950">Lifelong Learning 终身学习</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Seminars, sharing sessions and research updates from fellow alumni.
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 p-6">
+        <h3 class="text-lg font-bold text-brand-950">Giving Back 回馈母校</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Mentor students, support scholarships and strengthen the SUSS community.
+        </p>
+      </div>
+    </div>
+    <div class="mt-8 rounded-xl bg-brand-50 px-6 py-5">
+      <p class="leading-relaxed text-brand-900">
+        <strong>Membership:</strong> SUSS DBA graduates automatically become members of SUSS DBAC —
+        no application, no registration needed. SUSS DBA 毕业生自动成为会员，无需申请、无需注册。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

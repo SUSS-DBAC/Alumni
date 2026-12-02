@@ -1,0 +1,103 @@
+---
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/events', label: 'Events' },
+  { href: '/alumni', label: 'Alumni' },
+  { href: '/knowledge', label: 'Knowledge' },
+  { href: '/donate', label: 'Donate' },
+  { href: '/shop', label: 'Shop' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const isActive = (href: string) =>
+  href === '/' ? current === '/' : current === href || current.startsWith(href + '/');
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="flex h-16 items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <span
+          class="flex h-9 w-9 items-center justify-center rounded bg-brand-900 text-sm font-bold text-white"
+          >DB</span
+        >
+        <span class="leading-tight">
+          <span class="block font-bold text-brand-900">SUSS DBAC</span>
+          <span class="block text-xs text-slate-500">SUSS DBA Alumni Association</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        {
+          nav.map((item) => (
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class={
+                isActive(item.href)
+                  ? 'rounded px-3 py-2 text-sm font-semibold text-brand-900 bg-brand-50'
+                  : 'rounded px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-brand-900'
+              }
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <button
+        id="menu-button"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded border border-slate-300 text-slate-700 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle menu"
+      >
+        <svg
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden pb-4 lg:hidden" aria-label="Mobile">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class={
+              isActive(item.href)
+                ? 'block rounded px-3 py-2 text-sm font-semibold text-brand-900 bg-brand-50'
+                : 'block rounded px-3 py-2 text-sm text-slate-600 hover:bg-slate-100'
+            }
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.getElementById('menu-button');
+  const menu = document.getElementById('mobile-menu');
+  button?.addEventListener('click', () => {
+    const hidden = menu?.classList.toggle('hidden') ?? true;
+    button.setAttribute('aria-expanded', String(!hidden));
+  });
+</script>

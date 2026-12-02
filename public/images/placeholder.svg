@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="SUSS DBAC placeholder image">
+  <rect width="800" height="600" fill="#0b2a5b"/>
+  <rect x="40" y="40" width="720" height="520" fill="none" stroke="#b3cde9" stroke-width="2"/>
+  <text x="400" y="290" font-family="sans-serif" font-size="48" font-weight="bold" fill="#ffffff" text-anchor="middle">SUSS DBAC</text>
+  <text x="400" y="340" font-family="sans-serif" font-size="24" fill="#b3cde9" text-anchor="middle">Image placeholder / 图片占位</text>
+</svg>

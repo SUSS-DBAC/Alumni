@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Payment QR code placeholder">
+  <rect width="400" height="400" fill="#ffffff"/>
+  <rect x="10" y="10" width="380" height="380" fill="none" stroke="#0b2a5b" stroke-width="3"/>
+  <rect x="60" y="60" width="90" height="90" fill="#0b2a5b"/>
+  <rect x="250" y="60" width="90" height="90" fill="#0b2a5b"/>
+  <rect x="60" y="250" width="90" height="90" fill="#0b2a5b"/>
+  <rect x="180" y="180" width="40" height="40" fill="#0b2a5b"/>
+  <rect x="250" y="250" width="40" height="40" fill="#0b2a5b"/>
+  <rect x="300" y="300" width="40" height="40" fill="#0b2a5b"/>
+  <text x="200" y="385" font-family="sans-serif" font-size="18" fill="#0b2a5b" text-anchor="middle">收款码占位 [待确认]</text>
+</svg>

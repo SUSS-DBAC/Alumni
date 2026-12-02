@@ -1,0 +1,13 @@
+---
+interface Props {
+  text?: string;
+}
+
+const {
+  text = '本页部分内容为示例占位（Sample placeholder），上线前须替换为校友会确认的真实内容。',
+} = Astro.props;
+---
+
+<div class="mb-8 rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+  <strong>示例占位</strong> — {text}
+</div>

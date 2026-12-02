@@ -1,0 +1,1 @@
+{"dependencies":{"@astrojs/sitemap":"^3.7.7","astro":"7.4.13"},"devDependencies":{"@tailwindcss/vite":"^4.3.5","tailwindcss":"^4.3.5"},"name":"suss-dbac-alumni-site","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"1.0.0"}

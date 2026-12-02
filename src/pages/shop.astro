@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SampleNotice from '../components/SampleNotice.astro';
+import ProductCard from '../components/ProductCard.astro';
+---
+
+<BaseLayout
+  title="Shop | SUSS DBAC"
+  description="SUSS DBAC shop — alumni merchandise on display. No online ordering: contact the Secretariat to confirm a purchase."
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+    <SectionHeading
+      eyebrow="Shop 商城"
+      title="Alumni Shop 商城"
+      intro="Merchandise on display only. This shop does not offer online ordering, a shopping cart or online payment — please contact the Secretariat to confirm a purchase."
+    />
+    <SampleNotice text="本页商品为示例占位，名称与价格均未确认；收款码图片待提供，上线前替换为真实内容。" />
+
+    <div class="grid gap-6 md:grid-cols-3">
+      <ProductCard name="DBAC Polo Shirt （示例占位）" price="[待确认]" note="Alumni polo shirt. 款式、尺码与价格待确认。" />
+      <ProductCard name="DBAC Tote Bag （示例占位）" price="[待确认]" note="Alumni tote bag. 款式与价格待确认。" />
+      <ProductCard name="DBAC Notebook （示例占位）" price="[待确认]" note="Alumni notebook. 款式与价格待确认。" />
+    </div>
+
+    <h2 class="mt-12 text-2xl font-bold text-brand-950">Payment 付款方式</h2>
+    <div class="mt-6 flex flex-col items-start gap-6 md:flex-row">
+      <img
+        src="/images/qr-placeholder.svg"
+        alt="Payment QR code placeholder"
+        width="400"
+        height="400"
+        loading="lazy"
+        class="h-56 w-56 rounded-xl border border-slate-200"
+      />
+      <div class="max-w-xl">
+        <p class="leading-relaxed text-slate-600">
+          静态收款码图片占位 [待确认] — 收款码图片待提供，收到后在此处上线。
+        </p>
+        <p class="mt-3 leading-relaxed text-slate-600">
+          请先联系秘书处确认购买：<a
+            class="font-semibold text-brand-700 underline"
+            href="mailto:sussdba@gmail.com">sussdba@gmail.com</a>。
+          Contact the Secretariat to confirm your purchase before paying.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

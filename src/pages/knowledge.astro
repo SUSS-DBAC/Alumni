@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SampleNotice from '../components/SampleNotice.astro';
+import KnowledgeItem from '../components/KnowledgeItem.astro';
+import { getCollection } from 'astro:content';
+
+const items = await getCollection('knowledge');
+const years = [...new Set(items.map((i) => i.data.year))].sort((a, b) => b - a);
+---
+
+<BaseLayout
+  title="Knowledge | SUSS DBAC"
+  description="Research output of SUSS DBA alumni — doctoral theses, journal articles, books, cases and reports, listed by year."
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+    <SectionHeading
+      eyebrow="Knowledge 知识成果"
+      title="Knowledge 成果"
+      intro="DBA theses, journal articles, books, cases, reports and talk summaries — listed by year. Items are published only with the author's consent."
+    />
+    <SampleNotice text="本页条目为示例占位；知识成果须经作者同意后发布，上线前替换为真实条目。论文库检索与全文下载为二期功能，本期只做清单。" />
+    {
+      years.map((year) => (
+        <div class="mb-10">
+          <h2 class="border-b-2 border-brand-900 pb-2 text-2xl font-bold text-brand-950">{year}</h2>
+          <div class="mt-6 grid gap-6 md:grid-cols-2">
+            {items
+              .filter((i) => i.data.year === year)
+              .sort((a, b) => a.data.title.localeCompare(b.data.title))
+              .map((entry) => (
+                <KnowledgeItem entry={entry} />
+              ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+</BaseLayout>
