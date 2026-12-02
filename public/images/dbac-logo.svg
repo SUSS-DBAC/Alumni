@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 132" role="img" aria-label="SUSS DBAC — SUSS DBA Alumni Association">
+  <!-- DBAC wordmark: deep blue (site brand-900 #0b2a5b), rounded bold sans,
+       echoing the SUSS logo's rounded uppercase letterforms. -->
+  <text x="0" y="78" font-family="'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif" font-size="80" font-weight="800" fill="#0b2a5b" textLength="250" lengthAdjust="spacing">DBAC</text>
+  <!-- Three red dots in a vertical column beside the wordmark, echoing the
+       three red dots beside the U in the SUSS logo. SUSS red approx #E1251B. -->
+  <circle cx="282" cy="24" r="8" fill="#E1251B"/>
+  <circle cx="282" cy="50" r="8" fill="#E1251B"/>
+  <circle cx="282" cy="76" r="8" fill="#E1251B"/>
+  <!-- Full name -->
+  <text x="0" y="118" font-family="'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#0b2a5b" textLength="540" lengthAdjust="spacing">SUSS DBA ALUMNI ASSOCIATION</text>
+</svg>

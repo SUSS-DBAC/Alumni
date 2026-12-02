@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="SUSS DBAC">
+  <!-- Square mark: deep blue rounded tile (site brand-900 #0b2a5b),
+       white DBAC wordmark, three red dots echoing the SUSS logo. -->
+  <rect x="0" y="0" width="120" height="120" rx="26" fill="#0b2a5b"/>
+  <text x="60" y="68" text-anchor="middle" font-family="'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#ffffff" textLength="88" lengthAdjust="spacing">DBAC</text>
+  <circle cx="46" cy="92" r="5.5" fill="#E1251B"/>
+  <circle cx="60" cy="92" r="5.5" fill="#E1251B"/>
+  <circle cx="74" cy="92" r="5.5" fill="#E1251B"/>
+</svg>
