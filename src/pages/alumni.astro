@@ -3,16 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SampleNotice from '../components/SampleNotice.astro';
 import AlumniCard from '../components/AlumniCard.astro';
-import { getCollection } from 'astro:content';
+import { getPublicCollection } from '../lib/content';
 
-const alumni = await getCollection('alumni');
+const alumni = await getPublicCollection('alumni');
 ---
 
 <BaseLayout
   title="Alumni | SUSS DBAC"
   description="Meet the first cohort of SUSS DBA graduates — profiles of SUSS DBAC alumni, published with their consent."
 >
-  <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+  <section class="mx-auto max-w-[1200px] px-4 py-10 md:py-20">
     <SectionHeading
       eyebrowEn="Alumni"
       eyebrowZh="校友风采"
@@ -21,13 +21,39 @@ const alumni = await getCollection('alumni');
       introEn="Profiles of the first cohort of SUSS DBA graduates. Profiles are published only with each alumnus's consent."
       introZh="首届 SUSS DBA 毕业生简介。校友简介须经本人同意后发布。"
     />
-    <SampleNotice
-      textEn="The cards on this page are sample placeholders and do not represent real people; alumni profiles are published only with the individual's consent and must be replaced with real content before launch."
-      textZh="本页卡片为示例占位，不代表真实人物；校友简介须经本人同意后发布，上线前替换为真实内容。"
-    />
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {alumni.map((entry) => <AlumniCard entry={entry} />)}
-    </div>
+    {import.meta.env.DEV && (
+      <SampleNotice
+        textEn="The cards on this page are sample placeholders and do not represent real people; alumni profiles are published only with the individual's consent and must be replaced with real content before launch."
+        textZh="本页卡片为示例占位，不代表真实人物；校友简介须经本人同意后发布，上线前替换为真实内容。"
+      />
+    )}
+    {
+      alumni.length > 0 ? (
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {alumni.map((entry) => (
+            <AlumniCard entry={entry} />
+          ))}
+        </div>
+      ) : (
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate-600">
+          <span class="lang-en">
+            Alumni profiles are being prepared and will be published here with each alumnus's
+            consent. To share your profile, please contact us at{' '}
+            <a class="font-semibold text-brand-700 underline" href="mailto:sussdba@gmail.com">
+              sussdba@gmail.com
+            </a>
+            .
+          </span>
+          <span class="lang-zh">
+            校友简介正在整理中，经本人同意后将陆续在此发布。如愿分享您的简介，请联系{' '}
+            <a class="font-semibold text-brand-700 underline" href="mailto:sussdba@gmail.com">
+              sussdba@gmail.com
+            </a>
+            。
+          </span>
+        </p>
+      )
+    }
     <p class="mt-8 text-sm leading-relaxed text-slate-500">
       <span class="lang-en">
         Alumni profiles, including thesis topics, are published only with the individual's consent.

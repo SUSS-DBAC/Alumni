@@ -1,5 +1,9 @@
 ---
 title: 'First Alumni Gathering'
+title_zh: '首届校友聚会（示例占位）'
+excerpt_zh: '示例占位：时间、地点与详情均待确认。'
+publishStatus: draft
+body_lang: both
 date: 2026-06-20
 location: 'Singapore [待确认]'
 status: past

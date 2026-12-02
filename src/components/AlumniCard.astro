@@ -30,7 +30,10 @@ const id = entry.id.replace(/\.mdx?$/, '');
       )
     }
     <h3 class="mt-2 text-lg font-bold text-brand-950">
-      <a href={`/alumni/${id}`} class="hover:underline">{entry.data.name}</a>
+      <a href={`/alumni/${id}`} class="hover:underline">
+        <span class="lang-en">{entry.data.name}</span>
+        <span class="lang-zh">{entry.data.name_zh ?? entry.data.name}</span>
+      </a>
     </h3>
     <p class="mt-1 text-sm text-slate-500">
       <span class="lang-en">Cohort {entry.data.cohort ? entry.data.cohort : '[待确认]'}</span>
@@ -51,7 +54,14 @@ const id = entry.id.replace(/\.mdx?$/, '');
         </p>
       )
     }
-    {entry.data.excerpt && <p class="mt-2 text-sm leading-relaxed text-slate-600">{entry.data.excerpt}</p>}
+    {
+      entry.data.excerpt && (
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          <span class="lang-en">{entry.data.excerpt}</span>
+          <span class="lang-zh">{entry.data.excerpt_zh ?? entry.data.excerpt}</span>
+        </p>
+      )
+    }
     <p class="mt-3">
       <a href={`/alumni/${id}`} class="text-sm font-semibold text-brand-700 hover:underline">
         <span class="lang-en">View profile →</span>

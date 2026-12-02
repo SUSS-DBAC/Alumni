@@ -7,5 +7,5 @@
   <rect x="180" y="180" width="40" height="40" fill="#0b2a5b"/>
   <rect x="250" y="250" width="40" height="40" fill="#0b2a5b"/>
   <rect x="300" y="300" width="40" height="40" fill="#0b2a5b"/>
-  <text x="200" y="385" font-family="sans-serif" font-size="18" fill="#0b2a5b" text-anchor="middle">收款码占位 [待确认]</text>
+  <text x="200" y="385" font-family="sans-serif" font-size="18" fill="#0b2a5b" text-anchor="middle">QR code</text>
 </svg>

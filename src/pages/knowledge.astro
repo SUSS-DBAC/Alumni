@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SampleNotice from '../components/SampleNotice.astro';
 import KnowledgeItem from '../components/KnowledgeItem.astro';
-import { getCollection } from 'astro:content';
+import { getPublicCollection } from '../lib/content';
 
-const items = await getCollection('knowledge');
+const items = await getPublicCollection('knowledge');
 const years = [...new Set(items.map((i) => i.data.year))].sort((a, b) => b - a);
 ---
 
@@ -13,7 +13,7 @@ const years = [...new Set(items.map((i) => i.data.year))].sort((a, b) => b - a);
   title="Knowledge | SUSS DBAC"
   description="Research output of SUSS DBA alumni — doctoral theses, journal articles, books, cases and reports, listed by year."
 >
-  <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+  <section class="mx-auto max-w-[1200px] px-4 py-10 md:py-20">
     <SectionHeading
       eyebrowEn="Knowledge"
       eyebrowZh="知识成果"
@@ -22,24 +22,48 @@ const years = [...new Set(items.map((i) => i.data.year))].sort((a, b) => b - a);
       introEn="DBA theses, journal articles, books, cases, reports and talk summaries — listed by year. Items are published only with the author's consent."
       introZh="DBA 毕业论文、期刊发表、专著与案例、研究报告与讲座分享，按年份排列。条目须经作者同意后发布。"
     />
-    <SampleNotice
-      textEn="The entries on this page are sample placeholders; research output is published only with the author's consent and must be replaced with real entries before launch. Searching the thesis library and downloading full texts are phase-two features; this release is a list only."
-      textZh="本页条目为示例占位；知识成果须经作者同意后发布，上线前替换为真实条目。论文库检索与全文下载为二期功能，本期只做清单。"
-    />
+    {import.meta.env.DEV && (
+      <SampleNotice
+        textEn="The entries on this page are sample placeholders; research output is published only with the author's consent and must be replaced with real entries before launch. Searching the thesis library and downloading full texts are phase-two features; this release is a list only."
+        textZh="本页条目为示例占位；知识成果须经作者同意后发布，上线前替换为真实条目。论文库检索与全文下载为二期功能，本期只做清单。"
+      />
+    )}
     {
-      years.map((year) => (
-        <div class="mb-10">
-          <h2 class="border-b-2 border-brand-900 pb-2 text-2xl font-bold text-brand-950">{year}</h2>
-          <div class="mt-6 grid gap-6 md:grid-cols-2">
-            {items
-              .filter((i) => i.data.year === year)
-              .sort((a, b) => a.data.title.localeCompare(b.data.title))
-              .map((entry) => (
-                <KnowledgeItem entry={entry} />
-              ))}
+      years.length > 0 ? (
+        years.map((year) => (
+          <div class="mb-10">
+            <h2 class="border-b-2 border-brand-900 pb-2 text-2xl font-bold text-brand-950">
+              {year}
+            </h2>
+            <div class="mt-6 grid gap-6 md:grid-cols-2">
+              {items
+                .filter((i) => i.data.year === year)
+                .sort((a, b) => a.data.title.localeCompare(b.data.title))
+                .map((entry) => (
+                  <KnowledgeItem entry={entry} />
+                ))}
+            </div>
           </div>
-        </div>
-      ))
+        ))
+      ) : (
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate-600">
+          <span class="lang-en">
+            Research output from SUSS DBA alumni will be listed here with each author's consent.
+            To share your work, please contact us at{' '}
+            <a class="font-semibold text-brand-700 underline" href="mailto:sussdba@gmail.com">
+              sussdba@gmail.com
+            </a>
+            .
+          </span>
+          <span class="lang-zh">
+            SUSS DBA 校友的研究成果经作者同意后将陆续在此发布。如愿分享您的成果，请联系{' '}
+            <a class="font-semibold text-brand-700 underline" href="mailto:sussdba@gmail.com">
+              sussdba@gmail.com
+            </a>
+            。
+          </span>
+        </p>
+      )
     }
   </section>
 </BaseLayout>

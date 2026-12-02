@@ -1,0 +1,29 @@
+---
+// Language availability notice for detail pages (v1.3.1 §7).
+// When a published article's body exists in only one language, readers in
+// the other language must be told clearly. The body itself stays readable:
+// global.css keeps single-language bodies visible regardless of the UI
+// language (see the [data-body-lang] rules there).
+interface Props {
+  bodyLang: 'en' | 'zh' | 'both';
+}
+
+const { bodyLang } = Astro.props;
+---
+
+{
+  bodyLang === 'en' && (
+    <p class="mt-4 rounded border border-sky-300 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+      <span class="lang-en">This article is available in English only.</span>
+      <span class="lang-zh">本文暂仅提供英文版本。</span>
+    </p>
+  )
+}
+{
+  bodyLang === 'zh' && (
+    <p class="mt-4 rounded border border-sky-300 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+      <span class="lang-en">This article is available in Chinese only.</span>
+      <span class="lang-zh">本文暂仅提供中文版本。</span>
+    </p>
+  )
+}

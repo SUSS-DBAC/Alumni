@@ -1,44 +1,54 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EventCard from '../components/EventCard.astro';
-import { getCollection } from 'astro:content';
+import AlumniCard from '../components/AlumniCard.astro';
+import KnowledgeItem from '../components/KnowledgeItem.astro';
+import { getPublicCollection } from '../lib/content';
 
-const events = await getCollection('events');
+// Only `published` content reaches the homepage (see src/lib/content.ts).
+// In local dev, drafts are also visible and labelled.
+const events = await getPublicCollection('events');
+const alumni = await getPublicCollection('alumni');
+const knowledge = await getPublicCollection('knowledge');
+
 const upcoming = events
   .filter((e) => e.data.status === 'upcoming')
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const past = events
   .filter((e) => e.data.status === 'past')
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const featured = [...upcoming.slice(0, 1), ...past.slice(0, 2)];
+const featuredEvent = upcoming[0] ?? past[0];
+const otherEvents = [...upcoming.slice(1), ...past].slice(0, 2);
 ---
 
 <BaseLayout
   title="SUSS DBAC | SUSS DBA Alumni Association"
   description="SUSS DBAC is the alumni association of the SUSS Doctor of Business Administration (DBA) programme — connecting alumni, lifelong learning, growing together."
 >
-  <!-- Screen 1: Hero -->
-  <section class="bg-brand-950 text-white">
-    <div class="mx-auto max-w-6xl px-4 py-20 md:py-28">
+  <!-- Hero (Scheme A: centred). DBAC logo is the visual centre. -->
+  <section class="bg-gradient-to-b from-brand-950 to-brand-900 text-white">
+    <div
+      class="mx-auto flex min-h-[420px] max-w-[1200px] flex-col items-center justify-center px-4 py-16 text-center md:min-h-[480px] md:py-20"
+    >
       <p class="text-sm font-bold tracking-widest text-brand-200 uppercase">
         <span class="lang-en">SUSS DBA Alumni Association</span>
         <span class="lang-zh">SUSS DBA 校友会</span>
       </p>
-      <h1 class="mt-4">
+      <h1 class="mt-6">
         <span class="sr-only">SUSS DBAC</span>
         <img
           src="/images/dbac-logo-light.svg"
           alt="SUSS DBAC — Dream, Dare, Do"
-          class="h-24 w-auto md:h-28"
+          class="mx-auto h-auto w-[70%] max-w-[320px] md:w-[440px] md:max-w-[480px]"
           width="264"
           height="132"
         />
       </h1>
-      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-brand-100 md:text-xl">
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-brand-100 md:text-xl">
         <span class="lang-en">Connecting SUSS DBA alumni — lifelong learning, growing together.</span>
         <span class="lang-zh">连接 SUSS DBA 校友，终身学习，共同成长。</span>
       </p>
-      <div class="mt-8 flex flex-wrap gap-4">
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
         <a
           href="/events"
           class="rounded-lg bg-white px-6 py-3 font-semibold text-brand-900 hover:bg-brand-100"
@@ -57,9 +67,11 @@ const featured = [...upcoming.slice(0, 1), ...past.slice(0, 2)];
     </div>
   </section>
 
-  <!-- SUSS affiliation strip -->
+  <!-- SUSS affiliation strip (independent section, below the Hero) -->
   <section class="border-b border-slate-200 bg-brand-50">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-6">
+    <div
+      class="mx-auto flex max-w-[1200px] flex-col items-start gap-x-6 gap-y-3 px-4 py-6 sm:flex-row sm:items-center"
+    >
       <a href="https://www.suss.edu.sg">
         <img
           src="/images/suss-logo.png"
@@ -76,105 +88,33 @@ const featured = [...upcoming.slice(0, 1), ...past.slice(0, 2)];
     </div>
   </section>
 
-  <!-- Screen 2: About summary + President's message excerpt -->
-  <section class="mx-auto max-w-6xl px-4 py-16">
-    <div class="grid gap-10 md:grid-cols-2">
-      <div>
-        <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">
-          <span class="lang-en">About</span>
-          <span class="lang-zh">关于我们</span>
-        </p>
-        <h2 class="mt-2 text-2xl font-bold text-brand-950 md:text-3xl">
-          <span class="lang-en">A community of DBA alumni</span>
-          <span class="lang-zh">DBA 校友大家庭</span>
-        </h2>
-        <p class="mt-4 leading-relaxed text-slate-600">
-          <span class="lang-en">
-            SUSS DBAC is the alumni association of the Doctor of Business Administration (DBA)
-            programme at the Singapore University of Social Sciences (SUSS). We bring together
-            DBA graduates to share knowledge, support one another's professional growth, and give
-            back to the university community.
-          </span>
-          <span class="lang-zh">
-            新加坡社科大学 DBA 校友会，连接历届 DBA 毕业生，分享知识、共同成长、回馈母校。
-          </span>
-        </p>
-        <p class="mt-4">
-          <a href="/about" class="font-semibold text-brand-700 hover:underline">
-            <span class="lang-en">More about us →</span>
-            <span class="lang-zh">了解更多 →</span>
-          </a>
-        </p>
-      </div>
-      <div class="rounded-xl border border-slate-200 bg-brand-50 p-6">
-        <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">
-          <span class="lang-en">President's Message</span>
-          <span class="lang-zh">会长致辞</span>
-        </p>
-        <div class="mt-4 flex items-center gap-4">
-          <div
-            class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-200 text-sm font-bold text-brand-900"
-          >
-            <span class="lang-en">Photo</span>
-            <span class="lang-zh">照片</span>
-          </div>
-          <div>
-            <p class="font-semibold text-brand-950">会长姓名 [待确认]</p>
-            <p class="text-sm text-slate-500">
-              <span class="lang-en">President, SUSS DBAC</span>
-              <span class="lang-zh">会长</span>
-            </p>
-          </div>
-        </div>
-        <p class="mt-4 leading-relaxed text-slate-600 italic">
-          <span class="lang-en">President's message excerpt [待确认].</span>
-          <span class="lang-zh">会长致辞摘录 [待确认]。</span>
-        </p>
-        <p class="mt-4">
-          <a href="/about" class="font-semibold text-brand-700 hover:underline">
-            <span class="lang-en">Read the full message →</span>
-            <span class="lang-zh">阅读全文 →</span>
-          </a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Screen 3: Latest events -->
-  <section class="bg-slate-50">
-    <div class="mx-auto max-w-6xl px-4 py-16">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">
-            <span class="lang-en">Events</span>
-            <span class="lang-zh">活动</span>
-          </p>
-          <h2 class="mt-2 text-2xl font-bold text-brand-950 md:text-3xl">
-            <span class="lang-en">Latest events</span>
-            <span class="lang-zh">最新活动</span>
-          </h2>
-        </div>
-        <a href="/events" class="font-semibold text-brand-700 hover:underline">
-          <span class="lang-en">All events →</span>
-          <span class="lang-zh">全部活动 →</span>
-        </a>
-      </div>
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
-        {featured.map((entry) => <EventCard entry={entry} />)}
-      </div>
-    </div>
-  </section>
-
-  <!-- Screen 4: Why join + auto-membership -->
-  <section class="mx-auto max-w-6xl px-4 py-16">
+  <!-- About DBAC -->
+  <section class="mx-auto max-w-[1200px] px-4 py-10 md:py-20">
     <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">
-      <span class="lang-en">Why Join</span>
-      <span class="lang-zh">为什么加入</span>
+      <span class="lang-en">About</span>
+      <span class="lang-zh">关于我们</span>
     </p>
     <h2 class="mt-2 text-2xl font-bold text-brand-950 md:text-3xl">
-      <span class="lang-en">Three reasons to stay connected</span>
-      <span class="lang-zh">加入的三个理由</span>
+      <span class="lang-en">A community of DBA alumni</span>
+      <span class="lang-zh">DBA 校友大家庭</span>
     </h2>
+    <p class="mt-4 max-w-3xl leading-relaxed text-slate-600">
+      <span class="lang-en">
+        SUSS DBAC is the alumni association of the Doctor of Business Administration (DBA)
+        programme at the Singapore University of Social Sciences (SUSS). We bring together
+        DBA graduates to share knowledge, support one another's professional growth, and give
+        back to the university community.
+      </span>
+      <span class="lang-zh">
+        新加坡社科大学 DBA 校友会，连接历届 DBA 毕业生，分享知识、共同成长、回馈母校。
+      </span>
+    </p>
+    <p class="mt-4">
+      <a href="/about" class="font-semibold text-brand-700 hover:underline">
+        <span class="lang-en">More about us →</span>
+        <span class="lang-zh">了解更多 →</span>
+      </a>
+    </p>
     <div class="mt-8 grid gap-6 md:grid-cols-3">
       <div class="rounded-xl border border-slate-200 p-6">
         <h3 class="text-lg font-bold text-brand-950">
@@ -217,6 +157,206 @@ const featured = [...upcoming.slice(0, 1), ...past.slice(0, 2)];
           <strong>会员：</strong>SUSS DBA 毕业生自动成为会员，无需申请、无需注册。
         </span>
       </p>
+    </div>
+  </section>
+
+  <!-- Featured events -->
+  <section class="bg-slate-50">
+    <div class="mx-auto max-w-[1200px] px-4 py-10 md:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">
+            <span class="lang-en">Events</span>
+            <span class="lang-zh">活动</span>
+          </p>
+          <h2 class="mt-2 text-2xl font-bold text-brand-950 md:text-3xl">
+            <span class="lang-en">Latest events</span>
+            <span class="lang-zh">最新活动</span>
+          </h2>
+        </div>
+        <a href="/events" class="font-semibold text-brand-700 hover:underline">
+          <span class="lang-en">All events →</span>
+          <span class="lang-zh">全部活动 →</span>
+        </a>
+      </div>
+      {
+        featuredEvent ? (
+          <>
+            <div class="mt-8">
+              <EventCard entry={featuredEvent} featured />
+            </div>
+            {otherEvents.length > 0 && (
+              <div class="mt-6 grid gap-6 md:grid-cols-2">
+                {otherEvents.map((entry) => (
+                  <EventCard entry={entry} />
+                ))}
+              </div>
+            )}
+          </>
+        ) : (
+          <p class="mt-6 max-w-3xl leading-relaxed text-slate-600">
+            <span class="lang-en">
+              No events announced yet. Please check back later, or contact us at{' '}
+              <a
+                class="font-semibold text-brand-700 underline"
+                href="mailto:sussdba@gmail.com"
+              >
+                sussdba@gmail.com
+              </a>
+              .
+            </span>
+            <span class="lang-zh">
+              暂无活动公布，敬请留意；或发邮件至{' '}
+              <a
+                class="font-semibold text-brand-700 underline"
+                href="mailto:sussdba@gmail.com"
+              >
+                sussdba@gmail.com
+              </a>{' '}
+              咨询。
+            </span>
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Alumni -->
+  <section class="mx-auto max-w-[1200px] px-4 py-10 md:py-20">
+    <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">
+      <span class="lang-en">Alumni</span>
+      <span class="lang-zh">校友风采</span>
+    </p>
+    <h2 class="mt-2 text-2xl font-bold text-brand-950 md:text-3xl">
+      <span class="lang-en">Our alumni</span>
+      <span class="lang-zh">校友风采</span>
+    </h2>
+    {
+      alumni.length > 0 ? (
+        <>
+          <div class="mt-8 grid gap-6 md:grid-cols-3">
+            {alumni.slice(0, 3).map((entry) => (
+              <AlumniCard entry={entry} />
+            ))}
+          </div>
+          <p class="mt-6">
+            <a href="/alumni" class="font-semibold text-brand-700 hover:underline">
+              <span class="lang-en">Meet all alumni →</span>
+              <span class="lang-zh">认识更多校友 →</span>
+            </a>
+          </p>
+        </>
+      ) : (
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate-600">
+          <span class="lang-en">
+            Alumni profiles are being prepared and will be published here with each alumnus's
+            consent. To share your profile, please contact us at{' '}
+            <a class="font-semibold text-brand-700 underline" href="mailto:sussdba@gmail.com">
+              sussdba@gmail.com
+            </a>
+            .
+          </span>
+          <span class="lang-zh">
+            校友简介正在整理中，经本人同意后将陆续在此发布。如愿分享您的简介，请联系{' '}
+            <a class="font-semibold text-brand-700 underline" href="mailto:sussdba@gmail.com">
+              sussdba@gmail.com
+            </a>
+            。
+          </span>
+        </p>
+      )
+    }
+  </section>
+
+  <!-- Knowledge -->
+  <section class="bg-slate-50">
+    <div class="mx-auto max-w-[1200px] px-4 py-10 md:py-20">
+      <p class="text-sm font-bold tracking-widest text-brand-700 uppercase">
+        <span class="lang-en">Knowledge</span>
+        <span class="lang-zh">知识成果</span>
+      </p>
+      <h2 class="mt-2 text-2xl font-bold text-brand-950 md:text-3xl">
+        <span class="lang-en">Knowledge &amp; insights</span>
+        <span class="lang-zh">知识与洞察</span>
+      </h2>
+      {
+        knowledge.length > 0 ? (
+          <>
+            <div class="mt-8 grid gap-6 md:grid-cols-2">
+              {knowledge.slice(0, 3).map((entry) => (
+                <KnowledgeItem entry={entry} />
+              ))}
+            </div>
+            <p class="mt-6">
+              <a href="/knowledge" class="font-semibold text-brand-700 hover:underline">
+                <span class="lang-en">Browse all knowledge →</span>
+                <span class="lang-zh">浏览全部知识成果 →</span>
+              </a>
+            </p>
+          </>
+        ) : (
+          <p class="mt-4 max-w-3xl leading-relaxed text-slate-600">
+            <span class="lang-en">
+              Research output from SUSS DBA alumni — theses, journal articles and reports — will
+              be listed here with each author's consent. To share your work, please contact us
+              at{' '}
+              <a class="font-semibold text-brand-700 underline" href="mailto:sussdba@gmail.com">
+                sussdba@gmail.com
+              </a>
+              .
+            </span>
+            <span class="lang-zh">
+              SUSS DBA 校友的研究成果（毕业论文、期刊发表、研究报告等）经作者同意后将陆续在此发布。如愿分享您的成果，请联系{' '}
+              <a class="font-semibold text-brand-700 underline" href="mailto:sussdba@gmail.com">
+                sussdba@gmail.com
+              </a>
+              。
+            </span>
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Get involved -->
+  <section class="mx-auto max-w-[1200px] px-4 py-10 md:py-20">
+    <div class="rounded-2xl bg-brand-900 px-6 py-10 text-center text-white md:px-12 md:py-14">
+      <h2 class="text-2xl font-bold md:text-3xl">
+        <span class="lang-en">Get involved</span>
+        <span class="lang-zh">参与校友会</span>
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl leading-relaxed text-brand-100">
+        <span class="lang-en">
+          Join an event, share your story, or support the association — every DBA graduate is
+          already a member.
+        </span>
+        <span class="lang-zh">
+          参加活动、分享您的故事、支持校友会——每一位 DBA 毕业生都已是会员。
+        </span>
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a
+          href="/events"
+          class="rounded-lg bg-white px-6 py-3 font-semibold text-brand-900 hover:bg-brand-100"
+        >
+          <span class="lang-en">Browse Events</span>
+          <span class="lang-zh">浏览活动</span>
+        </a>
+        <a
+          href="/contact"
+          class="rounded-lg border border-white px-6 py-3 font-semibold text-white hover:bg-white/10"
+        >
+          <span class="lang-en">Contact Us</span>
+          <span class="lang-zh">联系我们</span>
+        </a>
+        <a
+          href="/donate"
+          class="rounded-lg border border-white px-6 py-3 font-semibold text-white hover:bg-white/10"
+        >
+          <span class="lang-en">Support Us</span>
+          <span class="lang-zh">支持校友会</span>
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
