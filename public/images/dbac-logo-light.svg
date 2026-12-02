@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 132" role="img" aria-label="DBAC — Dream, Dare, Do">
+  <!-- DBAC wordmark, light version for dark backgrounds: DBA in white,
+       C in SUSS red (#E1251B), tagline "Dream, Dare, Do" in white. No dots. -->
+  <text x="0" y="76" font-family="'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif" font-size="80" font-weight="800"><tspan fill="#ffffff">DBA</tspan><tspan fill="#E1251B">C</tspan></text>
+  <text x="2" y="118" font-family="'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff" textLength="240" lengthAdjust="spacing">Dream, Dare, Do</text>
+</svg>
