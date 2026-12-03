@@ -1,5 +1,9 @@
 ---
 title: 'DBAC Founding Ceremony'
+title_zh: 'DBAC 成立仪式（示例占位）'
+excerpt_zh: '示例占位：时间、地点与详情均待确认。'
+publishStatus: draft
+body_lang: both
 date: 2026-03-15
 location: 'SUSS campus [待确认]'
 status: past

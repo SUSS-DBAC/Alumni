@@ -1,9 +1,11 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LanguageNote from '../../components/LanguageNote.astro';
+import { getPublicCollection } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const events = await getCollection('events');
+  const events = await getPublicCollection('events');
   return events.map((entry) => ({
     params: { id: entry.id.replace(/\.mdx?$/, '') },
     props: { entry },
@@ -33,7 +35,10 @@ const dateZh = entry.data.date.toLocaleDateString('zh-CN', {
       <span class="lang-en">Events · {entry.data.status === 'upcoming' ? 'Upcoming' : 'Past'}</span>
       <span class="lang-zh">活动 · {entry.data.status === 'upcoming' ? '即将举行' : '回顾'}</span>
     </p>
-    <h1 class="mt-2 text-3xl font-bold text-brand-950 md:text-4xl">{entry.data.title}</h1>
+    <h1 class="mt-2 text-3xl font-bold text-brand-950 md:text-4xl">
+      <span class="lang-en">{entry.data.title}</span>
+      <span class="lang-zh">{entry.data.title_zh ?? entry.data.title}</span>
+    </h1>
     <p class="mt-3 text-sm text-slate-500">
       <span class="lang-en">{dateEn}</span>
       <span class="lang-zh">{dateZh}</span>
@@ -50,6 +55,7 @@ const dateZh = entry.data.date.toLocaleDateString('zh-CN', {
         </span>
       </p>
     )}
+    <LanguageNote bodyLang={entry.data.body_lang} />
     {
       !entry.data.image && (
         <img
@@ -62,7 +68,7 @@ const dateZh = entry.data.date.toLocaleDateString('zh-CN', {
         />
       )
     }
-    <div class="mt-8 space-y-4 leading-relaxed text-slate-700">
+    <div class="mt-8 space-y-4 leading-relaxed text-slate-700" data-body-lang={entry.data.body_lang}>
       <Content />
     </div>
     <p class="mt-10">

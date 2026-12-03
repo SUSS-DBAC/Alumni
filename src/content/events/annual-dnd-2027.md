@@ -1,5 +1,9 @@
 ---
 title: 'Annual D&D'
+title_zh: '年度晚宴'
+excerpt_zh: '敬请预留时间——SUSS DBAC 年度晚宴将于 2027 年 2 月 27 日星期六在千禧楼（花拉公园）举行。正式邀请函及报名详情将于稍后公布。'
+publishStatus: published
+body_lang: both
 date: 2027-02-27
 location: 'Qian Xi (Farrer Park) Restaurant, Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664'
 status: upcoming

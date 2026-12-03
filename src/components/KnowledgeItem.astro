@@ -33,13 +33,23 @@ const typeLabel = typeLabels[entry.data.type] ?? { en: entry.data.type, zh: entr
     }
   </div>
   <h3 class="mt-3 text-lg font-bold text-brand-950">
-    <a href={`/knowledge/${id}`} class="hover:underline">{entry.data.title}</a>
+    <a href={`/knowledge/${id}`} class="hover:underline">
+      <span class="lang-en">{entry.data.title}</span>
+      <span class="lang-zh">{entry.data.title_zh ?? entry.data.title}</span>
+    </a>
   </h3>
   <p class="mt-1 text-sm text-slate-500">
     <span class="lang-en">Author: {entry.data.author}</span>
     <span class="lang-zh">作者：{entry.data.author}</span>
   </p>
-  {entry.data.summary && <p class="mt-2 text-sm leading-relaxed text-slate-600">{entry.data.summary}</p>}
+  {
+    entry.data.summary && (
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        <span class="lang-en">{entry.data.summary}</span>
+        <span class="lang-zh">{entry.data.summary_zh ?? entry.data.summary}</span>
+      </p>
+    )
+  }
   <p class="mt-3">
     <a href={`/knowledge/${id}`} class="text-sm font-semibold text-brand-700 hover:underline">
       <span class="lang-en">Read more →</span>

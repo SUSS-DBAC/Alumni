@@ -3,9 +3,10 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   entry: CollectionEntry<'events'>;
+  featured?: boolean;
 }
 
-const { entry } = Astro.props;
+const { entry, featured = false } = Astro.props;
 const id = entry.id.replace(/\.mdx?$/, '');
 const dateEn = entry.data.date.toLocaleDateString('en-SG', {
   year: 'numeric',
@@ -20,7 +21,13 @@ const dateZh = entry.data.date.toLocaleDateString('zh-CN', {
 const image = entry.data.image ?? '/images/placeholder.svg';
 ---
 
-<article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+<article
+  class={
+    featured
+      ? 'overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md ring-1 ring-brand-100'
+      : 'overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm'
+  }
+>
   <a href={`/events/${id}`}>
     <img
       src={image}
@@ -28,11 +35,19 @@ const image = entry.data.image ?? '/images/placeholder.svg';
       width="800"
       height="600"
       loading="lazy"
-      class="aspect-[4/3] w-full object-cover"
+      class={featured ? 'aspect-[16/9] w-full object-cover object-top' : 'aspect-[4/3] w-full object-cover object-top'}
     />
   </a>
-  <div class="p-5">
+  <div class={featured ? 'p-6 md:p-8' : 'p-5'}>
     <div class="flex flex-wrap items-center gap-2 text-xs">
+      {
+        featured && (
+          <span class="rounded-full bg-brand-900 px-2 py-1 font-semibold text-white">
+            <span class="lang-en">Featured Event</span>
+            <span class="lang-zh">重点活动</span>
+          </span>
+        )
+      }
       <span
         class={
           entry.data.status === 'upcoming'
@@ -52,15 +67,25 @@ const image = entry.data.image ?? '/images/placeholder.svg';
         )
       }
     </div>
-    <h3 class="mt-3 text-lg font-bold text-brand-950">
-      <a href={`/events/${id}`} class="hover:underline">{entry.data.title}</a>
+    <h3 class={featured ? 'mt-3 text-xl font-bold text-brand-950 md:text-2xl' : 'mt-3 text-lg font-bold text-brand-950'}>
+      <a href={`/events/${id}`} class="hover:underline">
+        <span class="lang-en">{entry.data.title}</span>
+        <span class="lang-zh">{entry.data.title_zh ?? entry.data.title}</span>
+      </a>
     </h3>
     <p class="mt-1 text-sm text-slate-500">
       <span class="lang-en">{dateEn}</span>
       <span class="lang-zh">{dateZh}</span>
       {entry.data.location ? ` · ${entry.data.location}` : ''}
     </p>
-    {entry.data.excerpt && <p class="mt-2 text-sm leading-relaxed text-slate-600">{entry.data.excerpt}</p>}
+    {
+      entry.data.excerpt && (
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          <span class="lang-en">{entry.data.excerpt}</span>
+          <span class="lang-zh">{entry.data.excerpt_zh ?? entry.data.excerpt}</span>
+        </p>
+      )
+    }
     <p class="mt-3">
       <a href={`/events/${id}`} class="text-sm font-semibold text-brand-700 hover:underline">
         <span class="lang-en">Read more →</span>

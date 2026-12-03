@@ -1,5 +1,9 @@
 ---
 title: 'Alumni Sharing Seminar'
+title_zh: '校友分享讲座（示例占位）'
+excerpt_zh: '示例占位：时间、地点、主题与报名方式均待确认。'
+publishStatus: draft
+body_lang: both
 date: 2027-02-20
 location: 'SUSS campus [待确认]'
 status: upcoming

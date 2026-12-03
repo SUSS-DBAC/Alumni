@@ -1,9 +1,11 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LanguageNote from '../../components/LanguageNote.astro';
+import { getPublicCollection } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const alumni = await getCollection('alumni');
+  const alumni = await getPublicCollection('alumni');
   return alumni.map((entry) => ({
     params: { id: entry.id.replace(/\.mdx?$/, '') },
     props: { entry },
@@ -33,7 +35,10 @@ const { Content } = await render(entry);
         class="h-56 w-56 shrink-0 rounded-xl border border-slate-200 object-cover"
       />
       <div>
-        <h1 class="text-3xl font-bold text-brand-950">{entry.data.name}</h1>
+        <h1 class="text-3xl font-bold text-brand-950">
+          <span class="lang-en">{entry.data.name}</span>
+          <span class="lang-zh">{entry.data.name_zh ?? entry.data.name}</span>
+        </h1>
         <p class="mt-2 text-slate-500">
           <span class="lang-en">Cohort {entry.data.cohort ? entry.data.cohort : '[待确认]'}</span>
           <span class="lang-zh">届别 {entry.data.cohort ? entry.data.cohort : '[待确认]'}</span>
@@ -67,7 +72,8 @@ const { Content } = await render(entry);
         </span>
       </p>
     )}
-    <div class="mt-8 space-y-4 leading-relaxed text-slate-700">
+    <LanguageNote bodyLang={entry.data.body_lang} />
+    <div class="mt-8 space-y-4 leading-relaxed text-slate-700" data-body-lang={entry.data.body_lang}>
       <Content />
     </div>
     <p class="mt-10">

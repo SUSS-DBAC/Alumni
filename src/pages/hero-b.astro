@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// TEMPORARY preview page for the Scheme B hero (split layout), used only to
+// produce comparison screenshots. NOT part of the site: delete before pushing.
+---
+
+<BaseLayout
+  title="Hero B preview | SUSS DBAC"
+  description="Temporary preview of the split-layout hero (Scheme B)."
+>
+  <section class="bg-gradient-to-b from-brand-950 to-brand-900 text-white">
+    <div
+      class="mx-auto flex min-h-[420px] max-w-[1200px] flex-col items-center justify-center gap-10 px-4 py-16 md:min-h-[480px] md:flex-row md:py-20"
+    >
+      <div class="shrink-0 text-center md:text-left">
+        <h1>
+          <span class="sr-only">SUSS DBAC</span>
+          <img
+            src="/images/dbac-logo-light.svg"
+            alt="SUSS DBAC — Dream, Dare, Do"
+            class="mx-auto h-auto w-[70%] max-w-[320px] md:w-[400px] md:max-w-[440px]"
+            width="264"
+            height="132"
+          />
+        </h1>
+      </div>
+      <div class="max-w-xl text-center md:text-left">
+        <p class="text-sm font-bold tracking-widest text-brand-200 uppercase">
+          <span class="lang-en">SUSS DBA Alumni Association</span>
+          <span class="lang-zh">SUSS DBA 校友会</span>
+        </p>
+        <p class="mt-4 text-lg leading-relaxed text-brand-100 md:text-xl">
+          <span class="lang-en">Connecting SUSS DBA alumni — lifelong learning, growing together.</span>
+          <span class="lang-zh">连接 SUSS DBA 校友，终身学习，共同成长。</span>
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
+          <a
+            href="/events"
+            class="rounded-lg bg-white px-6 py-3 font-semibold text-brand-900 hover:bg-brand-100"
+          >
+            <span class="lang-en">View Events</span>
+            <span class="lang-zh">查看活动</span>
+          </a>
+          <a
+            href="/donate"
+            class="rounded-lg border border-white px-6 py-3 font-semibold text-white hover:bg-white/10"
+          >
+            <span class="lang-en">Support Us</span>
+            <span class="lang-zh">支持校友会</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,5 +1,9 @@
 ---
 name: '李四（示例占位）'
+name_zh: '李四（示例占位）'
+excerpt_zh: '示例校友简介占位：本卡片为示例内容，不代表真实人物，上线前须经本人同意后替换。'
+publishStatus: draft
+body_lang: both
 cohort: '[待确认]'
 role: '单位与职务 [待确认]'
 thesis: '毕业论文题目 [待确认]'

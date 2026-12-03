@@ -24,9 +24,15 @@ const isActive = (href: string) =>
   <div class="mx-auto max-w-6xl px-4">
     <div class="flex h-16 items-center justify-between">
       <a href="/" class="flex items-center">
-        <img src="/images/dbac-logo.svg" alt="SUSS DBAC" class="h-12 w-auto" width="264" height="132" />
+        <img
+          src="/images/dbac-logo.svg"
+          alt="SUSS DBAC"
+          class="h-9 w-auto md:h-12"
+          width="264"
+          height="132"
+        />
       </a>
-      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+      <nav class="hidden items-center gap-1 xl:flex" aria-label="Primary">
         {
           nav.map((item) => (
             <a
@@ -55,7 +61,7 @@ const isActive = (href: string) =>
         <button
           id="menu-button"
           type="button"
-          class="inline-flex h-10 w-10 items-center justify-center rounded border border-slate-300 text-slate-700 lg:hidden"
+          class="inline-flex h-10 w-10 items-center justify-center rounded border border-slate-300 text-slate-700 xl:hidden"
           aria-expanded="false"
           aria-controls="mobile-menu"
           aria-label="Toggle menu"
@@ -76,7 +82,7 @@ const isActive = (href: string) =>
         </button>
       </div>
     </div>
-    <nav id="mobile-menu" class="hidden pb-4 lg:hidden" aria-label="Mobile">
+    <nav id="mobile-menu" class="hidden pb-4 xl:hidden" aria-label="Mobile">
       {
         nav.map((item) => (
           <a
@@ -107,9 +113,31 @@ const isActive = (href: string) =>
 <script>
   const button = document.getElementById('menu-button');
   const menu = document.getElementById('mobile-menu');
+
+  const setMenuOpen = (open: boolean) => {
+    if (!menu || !button) return;
+    menu.classList.toggle('hidden', !open);
+    button.setAttribute('aria-expanded', String(open));
+    if (!open) button.focus();
+  };
+
   button?.addEventListener('click', () => {
-    const hidden = menu?.classList.toggle('hidden') ?? true;
-    button.setAttribute('aria-expanded', String(!hidden));
+    const isOpen = menu?.classList.contains('hidden') === false;
+    setMenuOpen(!isOpen);
+  });
+
+  // Close on Escape and return focus to the menu button.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.classList.contains('hidden') === false) {
+      setMenuOpen(false);
+    }
+  });
+
+  // Close when tapping/clicking outside the menu.
+  document.addEventListener('click', (event) => {
+    if (menu?.classList.contains('hidden') === false && !menu.contains(event.target as Node) && !button?.contains(event.target as Node)) {
+      setMenuOpen(false);
+    }
   });
 
   // Bilingual toggle: switch data-lang on <html>, sync <html lang>, persist choice.

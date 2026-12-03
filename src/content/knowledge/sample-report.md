@@ -1,5 +1,9 @@
 ---
 title: '示例研究报告标题 [待确认]'
+title_zh: '示例研究报告标题（示例占位）'
+summary_zh: '示例条目：研究报告与讲座分享。本条目为示例占位，上线前须经作者同意后替换为真实内容。'
+publishStatus: draft
+body_lang: both
 author: '王五（示例占位）'
 year: 2025
 type: report

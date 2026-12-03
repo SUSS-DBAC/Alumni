@@ -17,6 +17,16 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:target {
+  scroll-margin-top: 5rem;
+}
+
 /* Bilingual toggle: only the active language's content is shown.
    Set via the `data-lang` attribute on <html> (see BaseLayout). */
 html[data-lang='zh'] .lang-en {
@@ -25,4 +35,15 @@ html[data-lang='zh'] .lang-en {
 
 html[data-lang='en'] .lang-zh {
   display: none;
+}
+
+/* Single-language article bodies stay readable in either UI language:
+   when an entry's body_lang is 'en', its English body is shown even in
+   Chinese mode (and vice versa). Scoped to the article body wrapper only. */
+html[data-lang='zh'] [data-body-lang='en'] .lang-en {
+  display: revert;
+}
+
+html[data-lang='en'] [data-body-lang='zh'] .lang-zh {
+  display: revert;
 }

@@ -1,5 +1,9 @@
 ---
 title: '示例论文题目 [待确认]'
+title_zh: '示例论文题目（示例占位）'
+summary_zh: '示例条目：DBA 毕业论文摘要。本条目为示例占位，上线前须经作者同意后替换为真实内容。'
+publishStatus: draft
+body_lang: both
 author: '张三（示例占位）'
 year: 2026
 type: thesis

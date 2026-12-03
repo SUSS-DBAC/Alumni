@@ -1,5 +1,9 @@
 ---
 title: '示例期刊文章标题 [待确认]'
+title_zh: '示例期刊文章标题（示例占位）'
+summary_zh: '示例条目：期刊发表信息。本条目为示例占位，上线前须经作者同意后替换为真实内容。'
+publishStatus: draft
+body_lang: both
 author: '李四（示例占位）'
 year: 2026
 type: journal
