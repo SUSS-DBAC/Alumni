@@ -6,11 +6,14 @@ location: 'Online'
 status: upcoming
 excerpt: 'What the DBA programme team can help with, who to contact, and how to get help faster — the School-reviewed DBA Student Support Guidelines (v2.0), in English and Chinese.'
 excerpt_zh: 'DBA 项目组能提供什么支持、遇到问题联系谁、如何更快获得帮助——经学院审核的《DBA 学生支持指南》v2.0，中英对照。'
+image: '/images/dba-student-support-guide.jpg'
 publishStatus: published
 body_lang: both
 ---
 
 <div class="lang-en">
+
+<img src="/images/dba-student-support-guide.jpg" alt="DBA Student Support Guide" class="w-full rounded-xl border border-slate-200" />
 
 The **DBA Student Support Guidelines** (v2.0), reviewed and endorsed by the School, explain what support the DBA programme team can provide, who to contact when issues arise, and how to get help faster. The guide is bilingual (English and Chinese) and is written for DBA students and applicants.
 
@@ -36,6 +39,8 @@ For formal matters such as course registration, payment and assessment, please g
 </div>
 
 <div class="lang-zh">
+
+<img src="/images/dba-student-support-guide.jpg" alt="DBA 学生支持指南" class="w-full rounded-xl border border-slate-200" />
 
 《DBA 学生支持指南》v2.0 已经学院审核并支持发布，说明 DBA 项目组能提供什么支持、遇到问题应联系谁，以及如何更快获得帮助。指南为中英对照，面向 DBA 在读学生和申请者。
 
