@@ -14,7 +14,7 @@ body_lang: both
 
 <img src="/images/ai-and-leadership-cover.jpg" alt="Cover of AI and Leadership: With Insights from Sun Zi Bingfa" class="w-60 max-w-full rounded-md shadow" />
 
-**Publisher:** [World Scientific — book page](https://www.worldscientific.com/worldscibooks/10.1142/15153)
+<p><a href="https://www.worldscientific.com/worldscibooks/10.1142/15153" class="inline-block rounded-md bg-brand-900 px-5 py-2.5 font-semibold text-white shadow hover:bg-brand-700">Publisher's page at World Scientific ↗</a></p>
 
 Co-authored by **Stephen Ho** (SkyLab Group, Singapore), President of the Third DBAC Executive Committee (2027–2028), and **Chow-Hou Wee** (Nanyang Technological University and Singapore University of Social Sciences), and published by World Scientific.
 
@@ -43,7 +43,7 @@ The Cultivated Mind: Sun Zi for the Connected and Intelligent World
 
 World Scientific Publishing. Published online November 2026; print edition April 2027. 450 pages.<br>
 ISBN (print): 9789819843480 · ISBN (electronic): 9789819843497<br>
-DOI: [10.1142/15153](https://doi.org/10.1142/15153) · [Publisher's page](https://www.worldscientific.com/worldscibooks/10.1142/15153)
+DOI: [10.1142/15153](https://doi.org/10.1142/15153) · **[Publisher's page](https://www.worldscientific.com/worldscibooks/10.1142/15153)**
 
 </div>
 
@@ -51,7 +51,7 @@ DOI: [10.1142/15153](https://doi.org/10.1142/15153) · [Publisher's page](https:
 
 <img src="/images/ai-and-leadership-cover.jpg" alt="《AI 与领导力：来自〈孙子兵法〉的洞见》封面" class="w-60 max-w-full rounded-md shadow" />
 
-**出版社：** [World Scientific 书页](https://www.worldscientific.com/worldscibooks/10.1142/15153)
+<p><a href="https://www.worldscientific.com/worldscibooks/10.1142/15153" class="inline-block rounded-md bg-brand-900 px-5 py-2.5 font-semibold text-white shadow hover:bg-brand-700">出版社书页（World Scientific）↗</a></p>
 
 本书由 **Stephen Ho（何家俊）**（SkyLab Group，新加坡；DBAC 第三届执委会会长，2027–2028）与 **Chow-Hou Wee**（南洋理工大学、新加坡社科大学）合著，World Scientific 出版。
 
@@ -80,6 +80,6 @@ DOI: [10.1142/15153](https://doi.org/10.1142/15153) · [Publisher's page](https:
 
 World Scientific Publishing。2026 年 11 月在线出版；印刷版 2027 年 4 月。全书 450 页。<br>
 ISBN（印刷版）：9789819843480 · ISBN（电子版）：9789819843497<br>
-DOI：[10.1142/15153](https://doi.org/10.1142/15153) · [出版社页面](https://www.worldscientific.com/worldscibooks/10.1142/15153)
+DOI：[10.1142/15153](https://doi.org/10.1142/15153) · **[出版社页面](https://www.worldscientific.com/worldscibooks/10.1142/15153)**
 
 </div>

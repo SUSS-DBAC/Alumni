@@ -14,7 +14,7 @@ body_lang: both
 
 <img src="/images/ai-for-all-cover.jpg" alt="Cover of Artificial Intelligence for All: A Handbook on Prompting and Agents" class="w-60 max-w-full rounded-md shadow" />
 
-**Publisher:** [World Scientific — book page](https://www.worldscientific.com/worldscibooks/10.1142/15045)
+<p><a href="https://www.worldscientific.com/worldscibooks/10.1142/15045" class="inline-block rounded-md bg-brand-900 px-5 py-2.5 font-semibold text-white shadow hover:bg-brand-700">Publisher's page at World Scientific ↗</a></p>
 
 Co-authored by **Yue Wang**, **Willie Jianzheng Shi**, **Haiyang Wang** (Member Engagement Director of the Third DBAC Executive Committee, 2027–2028) and **Angzhen Fang**, all of the Singapore University of Social Sciences, and published by World Scientific in the Singapore University of Social Sciences – World Scientific Future Economy Series.
 
@@ -38,7 +38,7 @@ Appendices (including 100 practical prompt examples) · Index
 
 World Scientific Publishing, Singapore University of Social Sciences – World Scientific Future Economy Series, Volume 12. Published online August 2026; print edition October 2026. 308 pages.<br>
 ISBN (print): 9789819838820 · ISBN (electronic): 9789819838837<br>
-DOI: [10.1142/15045](https://doi.org/10.1142/15045) · [Publisher's page](https://www.worldscientific.com/worldscibooks/10.1142/15045)
+DOI: [10.1142/15045](https://doi.org/10.1142/15045) · **[Publisher's page](https://www.worldscientific.com/worldscibooks/10.1142/15045)**
 
 </div>
 
@@ -46,7 +46,7 @@ DOI: [10.1142/15045](https://doi.org/10.1142/15045) · [Publisher's page](https:
 
 <img src="/images/ai-for-all-cover.jpg" alt="《AI for All》封面" class="w-60 max-w-full rounded-md shadow" />
 
-**出版社：** [World Scientific 书页](https://www.worldscientific.com/worldscibooks/10.1142/15045)
+<p><a href="https://www.worldscientific.com/worldscibooks/10.1142/15045" class="inline-block rounded-md bg-brand-900 px-5 py-2.5 font-semibold text-white shadow hover:bg-brand-700">出版社书页（World Scientific）↗</a></p>
 
 本书由新加坡社科大学的 **Yue Wang**、**Willie Jianzheng Shi**、**Haiyang Wang（王海洋）**（DBAC 第三届执委会会员事务主任，2027–2028）与 **Angzhen Fang** 合著，World Scientific 出版，收入「新加坡社科大学 – World Scientific 未来经济丛书」。
 
@@ -70,6 +70,6 @@ AI 能帮我做什么？真实任务场景指南<br>
 
 World Scientific Publishing，新加坡社科大学 – World Scientific 未来经济丛书第 12 卷。2026 年 8 月在线出版；印刷版 2026 年 10 月。全书 308 页。<br>
 ISBN（印刷版）：9789819838820 · ISBN（电子版）：9789819838837<br>
-DOI：[10.1142/15045](https://doi.org/10.1142/15045) · [出版社页面](https://www.worldscientific.com/worldscibooks/10.1142/15045)
+DOI：[10.1142/15045](https://doi.org/10.1142/15045) · **[出版社页面](https://www.worldscientific.com/worldscibooks/10.1142/15045)**
 
 </div>
