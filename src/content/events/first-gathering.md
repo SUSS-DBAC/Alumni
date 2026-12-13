@@ -15,7 +15,7 @@ sample: true
 
 > **Sample placeholder** — this is sample content; the date, venue and details are unconfirmed. Replace with a real recap before launch.
 
-Alumni met for the first informal gathering after graduation — sharing updates, research ideas and plans for the association.
+Alumni met for the first informal gathering after graduation — sharing updates, research ideas and plans for the community.
 
 Event recap and photos [待确认].
 
@@ -25,7 +25,7 @@ Event recap and photos [待确认].
 
 > **示例占位** — 本篇为示例内容，时间、地点与详情均未确认，上线前须替换为真实回顾。
 
-毕业后校友首次非正式聚会，分享近况、研究想法与校友会计划。
+毕业后校友首次非正式聚会，分享近况、研究想法与社群计划。
 
 活动回顾与照片 [待确认]。
 
