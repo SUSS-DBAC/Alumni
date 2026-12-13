@@ -5,7 +5,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 
 <BaseLayout
   title="About | SUSS DBAC"
-  description="About SUSS DBAC — the SUSS DBA alumni association: background, mission and vision, the President's message and the first Executive Committee."
+  description="About SUSS DBAC — the SUSS DBA alumni association: background, mission and vision, the President's message and the Third Executive Committee (2027–2028)."
 >
   <section class="mx-auto max-w-[1200px] px-4 py-10 md:py-20">
     <SectionHeading
@@ -109,91 +109,138 @@ import SectionHeading from '../components/SectionHeading.astro';
     }
 
     <h2 class="mt-12 text-2xl font-bold text-brand-950">
-      <span class="lang-en">First Executive Committee</span>
-      <span class="lang-zh">第一届执委会</span>
+      <span class="lang-en">Third Executive Committee (2027–2028)</span>
+      <span class="lang-zh">第三届执委会（2027–2028）</span>
     </h2>
-    {
-      import.meta.env.DEV ? (
-        <>
-          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
-            <span class="lang-en">
-              The Executive Committee list is as provided by the association; the roles below are
-              placeholders — names to be confirmed, never fabricated.
-            </span>
-            <span class="lang-zh">执委会名单以校友会提供为准；以下职务结构为占位，姓名待确认，绝不编造。</span>
-          </p>
-          <div class="mt-4 overflow-x-auto">
-            <table class="w-full min-w-[560px] border-collapse text-left text-sm">
-              <thead>
-                <tr class="border-b-2 border-brand-900">
-                  <th class="py-3 pr-4 font-bold text-brand-950">
-                    <span class="lang-en">Position</span>
-                    <span class="lang-zh">职务</span>
-                  </th>
-                  <th class="py-3 pr-4 font-bold text-brand-950">
-                    <span class="lang-en">Name</span>
-                    <span class="lang-zh">姓名</span>
-                  </th>
-                  <th class="py-3 pr-4 font-bold text-brand-950">
-                    <span class="lang-en">Cohort</span>
-                    <span class="lang-zh">届别</span>
-                  </th>
-                  <th class="py-3 font-bold text-brand-950">
-                    <span class="lang-en">Photo</span>
-                    <span class="lang-zh">照片</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody class="text-slate-600">
-                <tr class="border-b border-slate-200">
-                  <td class="py-3 pr-4">
-                    <span class="lang-en">President</span>
-                    <span class="lang-zh">会长</span>
-                  </td>
-                  <td class="py-3 pr-4">[待确认]</td>
-                  <td class="py-3 pr-4">[待确认]</td>
-                  <td class="py-3">[待确认]</td>
-                </tr>
-                <tr class="border-b border-slate-200">
-                  <td class="py-3 pr-4">
-                    <span class="lang-en">Vice President</span>
-                    <span class="lang-zh">副会长</span>
-                  </td>
-                  <td class="py-3 pr-4">[待确认]</td>
-                  <td class="py-3 pr-4">[待确认]</td>
-                  <td class="py-3">[待确认]</td>
-                </tr>
-                <tr class="border-b border-slate-200">
-                  <td class="py-3 pr-4">
-                    <span class="lang-en">Secretary-General</span>
-                    <span class="lang-zh">秘书长</span>
-                  </td>
-                  <td class="py-3 pr-4">[待确认]</td>
-                  <td class="py-3 pr-4">[待确认]</td>
-                  <td class="py-3">[待确认]</td>
-                </tr>
-                <tr class="border-b border-slate-200">
-                  <td class="py-3 pr-4">
-                    <span class="lang-en">Treasurer</span>
-                    <span class="lang-zh">司库</span>
-                  </td>
-                  <td class="py-3 pr-4">[待确认]</td>
-                  <td class="py-3 pr-4">[待确认]</td>
-                  <td class="py-3">[待确认]</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </>
-      ) : (
-        <p class="mt-4 max-w-3xl leading-relaxed text-slate-600">
-          <span class="lang-en">
-            The first Executive Committee list will be published here once confirmed.
-          </span>
-          <span class="lang-zh">第一届执委会名单即将公布。</span>
-        </p>
-      )
-    }
+    <p class="mt-4 max-w-3xl leading-relaxed text-slate-600">
+      <span class="lang-en">
+        Following the recent DBAC election, the Third Executive Committee of the SUSS DBA Alumni
+        &amp; Graduate Student Community (DBAC) has been formed for the 2027–2028 term, with the
+        approval of the School leadership. The new ExCo held its first working meeting on 21
+        November 2026 to discuss its collective direction, respective responsibilities and initial
+        workplan.
+      </span>
+      <span class="lang-zh">
+        经近期 DBAC 选举，SUSS DBA 校友与研究生社群（DBAC）第三届执委会已经组成，任期为
+        2027–2028 年，并已获学校领导批准。新一届执委会于 2026 年 11 月 21
+        日召开了第一次工作会议，讨论共同方向、各自职责与初步工作计划。
+      </span>
+    </p>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full max-w-3xl border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b-2 border-brand-900">
+            <th class="py-3 pr-4 font-bold text-brand-950">
+              <span class="lang-en">Position</span>
+              <span class="lang-zh">职务</span>
+            </th>
+            <th class="py-3 font-bold text-brand-950">
+              <span class="lang-en">Name</span>
+              <span class="lang-zh">姓名</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="text-slate-600">
+          <tr class="border-b border-slate-200">
+            <td class="py-3 pr-4">
+              <span class="lang-en">President</span>
+              <span class="lang-zh">会长</span>
+            </td>
+            <td class="py-3">Stephen Ho (何家俊)</td>
+          </tr>
+          <tr class="border-b border-slate-200">
+            <td class="py-3 pr-4">
+              <span class="lang-en">Vice-President &amp; Fundraising Director</span>
+              <span class="lang-zh">副会长兼筹款主任</span>
+            </td>
+            <td class="py-3">Jordan Deng Jiaqiang (邓家强)</td>
+          </tr>
+          <tr class="border-b border-slate-200">
+            <td class="py-3 pr-4">
+              <span class="lang-en">Chief of Staff</span>
+              <span class="lang-zh">幕僚长</span>
+            </td>
+            <td class="py-3">Derek Tay</td>
+          </tr>
+          <tr class="border-b border-slate-200">
+            <td class="py-3 pr-4">
+              <span class="lang-en">Secretary-General &amp; Publicity Director</span>
+              <span class="lang-zh">秘书长兼宣传主任</span>
+            </td>
+            <td class="py-3">Winchell Wen (文超)</td>
+          </tr>
+          <tr class="border-b border-slate-200">
+            <td class="py-3 pr-4">
+              <span class="lang-en">Treasurer</span>
+              <span class="lang-zh">司库</span>
+            </td>
+            <td class="py-3">Luo Yan (罗颜)</td>
+          </tr>
+          <tr class="border-b border-slate-200">
+            <td class="py-3 pr-4">
+              <span class="lang-en">Member Engagement Director</span>
+              <span class="lang-zh">会员事务主任</span>
+            </td>
+            <td class="py-3">Wang Haiyang (王海洋)</td>
+          </tr>
+          <tr class="border-b border-slate-200">
+            <td class="py-3 pr-4">
+              <span class="lang-en">External Relations Director</span>
+              <span class="lang-zh">对外关系主任</span>
+            </td>
+            <td class="py-3">Heidi Chen (陈欢)</td>
+          </tr>
+          <tr class="border-b border-slate-200">
+            <td class="py-3 pr-4">
+              <span class="lang-en">Events Director</span>
+              <span class="lang-zh">活动主任</span>
+            </td>
+            <td class="py-3">Alice Chu Hongxia (楚红霞)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="mt-8 text-lg font-bold text-brand-950">
+      <span class="lang-en">Term objectives</span>
+      <span class="lang-zh">任期目标</span>
+    </h3>
+    <p class="mt-2 max-w-3xl leading-relaxed text-slate-600">
+      <span class="lang-en">For this term, the ExCo will focus on three overarching objectives:</span>
+      <span class="lang-zh">本届执委会将聚焦三大目标：</span>
+    </p>
+    <ol class="mt-3 max-w-3xl list-decimal space-y-2 pl-5 leading-relaxed text-slate-600">
+      <li>
+        <span class="lang-en">
+          <strong>Enhancing the visibility and standing of SUSS DBA</strong>, both within and beyond
+          the university, by showcasing the research, professional expertise and contributions of
+          our community members.
+        </span>
+        <span class="lang-zh">
+          <strong>提升 SUSS DBA 在校内外的知名度与地位</strong>，展示社群成员的研究成果、专业专长与贡献。
+        </span>
+      </li>
+      <li>
+        <span class="lang-en">
+          <strong>Strengthening community engagement and cohesion</strong>, fostering stronger
+          connections, camaraderie and a sense of belonging among our alumni and current DBA
+          students across cohorts.
+        </span>
+        <span class="lang-zh">
+          <strong>加强社群参与与凝聚力</strong>，促进各届校友与在读 DBA
+          学生之间更紧密的联系、情谊与归属感。
+        </span>
+      </li>
+      <li>
+        <span class="lang-en">
+          <strong>Advancing academic and research excellence</strong>, promoting academic rigour,
+          facilitating peer learning and supporting the development of high-quality scholarly
+          outputs.
+        </span>
+        <span class="lang-zh">
+          <strong>推动学术与研究卓越</strong>，倡导学术严谨，促进同侪学习，支持高质量学术成果的产出。
+        </span>
+      </li>
+    </ol>
 
     <h2 class="mt-12 text-2xl font-bold text-brand-950">
       <span class="lang-en">Constitution</span>
