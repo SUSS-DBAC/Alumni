@@ -1,0 +1,22 @@
+---
+import { brandAsset, type Brand, type DbacVariant, type LogoTheme } from '../config/brand-assets';
+
+interface Props {
+  brand?: Brand;
+  variant?: DbacVariant;
+  theme?: LogoTheme;
+  class?: string;
+  alt?: string;
+}
+
+const { brand = 'dbac', variant = 'primary', theme = 'dark', class: className, alt } = Astro.props;
+const asset = brandAsset(brand, variant, theme);
+---
+
+<img
+  src={asset.src}
+  alt={alt ?? asset.alt}
+  class={className}
+  width={asset.width}
+  height={asset.height}
+/>

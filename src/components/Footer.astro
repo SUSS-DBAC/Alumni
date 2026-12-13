@@ -1,4 +1,6 @@
 ---
+import BrandLogo from './BrandLogo.astro';
+
 const year = new Date().getFullYear();
 ---
 
@@ -6,13 +8,7 @@ const year = new Date().getFullYear();
   <div class="mx-auto grid max-w-[1200px] gap-10 px-4 py-10 md:grid-cols-3">
     <div>
       <a href="/" class="inline-block">
-        <img
-          src="/images/dbac-logo-light.svg"
-          alt="SUSS DBAC — Dream, Dare, Do"
-          class="h-12 w-auto"
-          width="577"
-          height="316"
-        />
+        <BrandLogo variant="primary" theme="light" class="h-[68px] w-auto" />
       </a>
       <p class="mt-4 text-sm leading-relaxed">
         <span class="lang-en">
@@ -68,13 +64,7 @@ const year = new Date().getFullYear();
   <div class="border-t border-white/10">
     <div class="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-6">
       <a href="https://www.suss.edu.sg" class="inline-block rounded-lg bg-white px-4 py-3">
-        <img
-          src="/images/suss-logo-sm.png"
-          alt="Singapore University of Social Sciences"
-          class="h-10 w-auto"
-          width="480"
-          height="274"
-        />
+        <BrandLogo brand="suss" class="h-10 w-auto" />
       </a>
       <p class="text-sm leading-relaxed text-slate-300">
         <span class="lang-en">The alumni &amp; graduate student community of the Singapore University of Social Sciences</span>

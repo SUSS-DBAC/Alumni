@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandLogo from '../components/BrandLogo.astro';
 import EventCard from '../components/EventCard.astro';
 import AlumniCard from '../components/AlumniCard.astro';
 import KnowledgeItem from '../components/KnowledgeItem.astro';
@@ -36,12 +37,10 @@ const otherEvents = [...upcoming.slice(1), ...past].slice(0, 2);
       </p>
       <h1 class="mt-6">
         <span class="sr-only">SUSS DBAC</span>
-        <img
-          src="/images/dbac-logo-light.svg"
-          alt="SUSS DBAC — Dream, Dare, Do"
+        <BrandLogo
+          variant="primary"
+          theme="light"
           class="mx-auto h-auto w-[70%] max-w-[320px] md:w-[440px] md:max-w-[480px]"
-          width="577"
-          height="316"
         />
       </h1>
       <p class="mt-6 max-w-2xl text-lg leading-relaxed text-brand-100 md:text-xl">
@@ -73,13 +72,7 @@ const otherEvents = [...upcoming.slice(1), ...past].slice(0, 2);
       class="mx-auto flex max-w-[1200px] flex-col items-start gap-x-6 gap-y-3 px-4 py-6 sm:flex-row sm:items-center"
     >
       <a href="https://www.suss.edu.sg">
-        <img
-          src="/images/suss-logo-sm.png"
-          alt="Singapore University of Social Sciences"
-          class="h-14 w-auto md:h-16"
-          width="480"
-          height="274"
-        />
+        <BrandLogo brand="suss" class="h-14 w-auto md:h-16" />
       </a>
       <p class="text-sm leading-relaxed text-slate-600 md:text-base">
         <span class="lang-en">The alumni &amp; graduate student community of the Singapore University of Social Sciences</span>
