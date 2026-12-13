@@ -1,6 +1,6 @@
 ---
 title: 'Artificial Intelligence for All: A Handbook on Prompting and Agents'
-title_zh: '人工智能人人可用：提示词与智能体手册'
+title_zh: 'AI for All'
 author: 'Yue Wang, Willie Jianzheng Shi, Haiyang Wang & Angzhen Fang'
 year: 2026
 type: book
@@ -44,7 +44,7 @@ DOI: [10.1142/15045](https://doi.org/10.1142/15045) · [Publisher's page](https:
 
 <div class="lang-zh">
 
-<img src="/images/ai-for-all-cover.jpg" alt="《人工智能人人可用：提示词与智能体手册》封面" class="w-60 max-w-full rounded-md shadow" />
+<img src="/images/ai-for-all-cover.jpg" alt="《AI for All》封面" class="w-60 max-w-full rounded-md shadow" />
 
 **出版社：** [World Scientific 书页](https://www.worldscientific.com/worldscibooks/10.1142/15045)
 
