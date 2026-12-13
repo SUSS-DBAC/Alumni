@@ -279,24 +279,31 @@ import SectionHeading from '../components/SectionHeading.astro';
       <span class="lang-en">Constitution</span>
       <span class="lang-zh">章程</span>
     </h2>
-    {
-      import.meta.env.DEV ? (
-        <div class="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6">
-          <p class="text-[17px] leading-[1.8] text-slate-600">
-            <span class="lang-en">
-              Constitution PDF download [待确认] — the file is to be provided; the download link will
-              be added here once it is received.
-            </span>
-            <span class="lang-zh">章程 PDF 下载入口 [待确认] — 文件待提供，收到后在此处上线下载链接。</span>
-          </p>
-        </div>
-      ) : (
-        <p class="mt-4 text-[17px] leading-[1.8] text-slate-600">
-          <span class="lang-en">The constitution will be published here once available.</span>
-          <span class="lang-zh">章程即将公布。</span>
-        </p>
-      )
-    }
+    <div class="mt-4 rounded-xl border border-slate-200 p-6">
+      <p class="text-[17px] leading-[1.8] text-slate-600">
+        <span class="lang-en">
+          The <strong>Organisation &amp; Operating Guidelines</strong> govern DBAC's membership, Executive
+          Committee, elections, meetings, work areas and finance. Finalised after member consultation
+          (SUSS DBA Programme Office notice, 14 September 2026); this December 2026 revised edition
+          reflects the Third Executive Committee (2027–2028).
+        </span>
+        <span class="lang-zh">
+          《<strong>组织架构与运作办法</strong>》规范 DBAC 的会员、执行委员会、选举、会议、工作事项与经费。
+          本办法经会员征求意见后定稿（SUSS DBA 项目办公室 2026 年 9 月 14 日通知）；2026 年 12 月修订版
+          按第三届执行委员会（2027–2028）的实际组成更新。
+        </span>
+      </p>
+      <p class="mt-4">
+        <a
+          href="/files/SUSS-DBAC-Organisation-and-Operating-Guidelines-2026-12.pdf"
+          download
+          class="inline-block rounded-lg bg-brand-900 px-5 py-2.5 font-semibold text-white hover:bg-brand-800"
+        >
+          <span class="lang-en">Download the Guidelines (PDF, bilingual)</span>
+          <span class="lang-zh">下载《组织架构与运作办法》（PDF，中英双语）</span>
+        </a>
+      </p>
+    </div>
 
     <div class="mt-12 rounded-xl bg-brand-50 px-6 py-5">
       <p class="text-[17px] leading-[1.8] text-brand-900">
