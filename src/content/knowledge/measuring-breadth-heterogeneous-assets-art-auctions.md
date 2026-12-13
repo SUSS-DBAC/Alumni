@@ -2,7 +2,7 @@
 title: 'Measuring breadth in markets for heterogeneous assets: evidence from art auctions'
 title_zh: '异质资产市场的广度度量：来自艺术品拍卖的证据'
 author: 'Ziwen Chen'
-year: 2027
+year: 2026
 type: journal
 summary: 'Using minimum-spanning-tree geometry to describe how traded assets are distributed in characteristic space (14,686 priced auction records across 26 artist/attribution labels), this paper asks whether that distribution differs before trading activity falls, beyond trade counts and seasonality. Fragmentation and gap measures exceeded placebo comparisons in eligible quarters, though stricter event definitions and an expanded sample found no detectable excess; adding topology metrics raised out-of-sample AUC from 0.9225 to 0.9336. MST geometry can complement trade counts as a measure of market breadth.'
 summary_zh: '以最小生成树几何刻画已交易资产在特征空间中的分布（14,686 条有价格拍卖记录、26 个艺术家／归属标签），探讨在控制交易数量与季节后，交易活动下降之前资产分布是否有所不同。符合条件的季度中，碎片化与间隔指标高于安慰剂对照，但更严格的事件定义与扩大样本未发现可检测的超额差异；加入拓扑指标后，样本外 AUC 由 0.9225 提升至 0.9336。MST 几何可作为市场广度的度量，补充交易数量所提供的信息。'
