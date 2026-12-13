@@ -12,8 +12,8 @@ const id = entry.id.replace(/\.mdx?$/, '');
 <article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
   <a href={`/alumni/${id}`}>
     <img
-      src="/images/placeholder.svg"
-      alt="Alumni photo placeholder"
+      src={entry.data.image ?? '/images/placeholder.svg'}
+      alt={entry.data.name}
       width="800"
       height="600"
       loading="lazy"
@@ -35,22 +35,30 @@ const id = entry.id.replace(/\.mdx?$/, '');
         <span class="lang-zh">{entry.data.name_zh ?? entry.data.name}</span>
       </a>
     </h3>
-    <p class="mt-1 text-sm text-slate-500">
-      <span class="lang-en">Cohort {entry.data.cohort ? entry.data.cohort : '[待确认]'}</span>
-      <span class="lang-zh">届别 {entry.data.cohort ? entry.data.cohort : '[待确认]'}</span>
-      {entry.data.role ? ` · ${entry.data.role}` : ''}
-      {!entry.data.role && (
-        <>
-          <span class="lang-en"> · Organisation and role [待确认]</span>
-          <span class="lang-zh"> · 单位与职务 [待确认]</span>
-        </>
-      )}
-    </p>
+    {
+      (entry.data.cohort || entry.data.role) && (
+        <p class="mt-1 text-sm text-slate-500">
+          {entry.data.cohort && (
+            <>
+              <span class="lang-en">Cohort {entry.data.cohort}</span>
+              <span class="lang-zh">届别 {entry.data.cohort}</span>
+            </>
+          )}
+          {entry.data.role && (
+            <>
+              {entry.data.cohort ? ' · ' : ''}
+              <span class="lang-en">{entry.data.role}</span>
+              <span class="lang-zh">{entry.data.role_zh ?? entry.data.role}</span>
+            </>
+          )}
+        </p>
+      )
+    }
     {
       entry.data.thesis && (
         <p class="mt-2 text-sm text-slate-600">
           <span class="lang-en">Thesis: {entry.data.thesis}</span>
-          <span class="lang-zh">毕业论文：{entry.data.thesis}</span>
+          <span class="lang-zh">毕业论文：{entry.data.thesis_zh ?? entry.data.thesis}</span>
         </p>
       )
     }
