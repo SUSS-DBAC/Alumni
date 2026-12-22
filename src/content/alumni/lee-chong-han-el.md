@@ -1,5 +1,6 @@
 ---
-name: 'Lee Chong Han, El'
+name: 'El Lee Chong Han'
+name_zh: '李宗翰'
 role: 'Chief Executive Officer, Sensen Technology Pte Ltd'
 role_zh: 'Sensen Technology Pte Ltd 首席执行官（CEO）'
 thesis: 'From Protocol to Influence: An Adoption Framework for AI Agents in Decentralised Social Networks'
@@ -13,7 +14,7 @@ body_lang: both
 
 <div class="lang-en">
 
-Lee Chong Han, El has passed his DBA dissertation defence at SUSS.
+El Lee Chong Han has passed his DBA dissertation defence at SUSS.
 
 He is Chief Executive Officer of Sensen Technology Pte Ltd. He previously served as Chief Operating Officer and Executive Director of dtcpay, co-founded Onchain Custodian, and held roles at JPMorgan and CIMB. He holds CAMS, ISC2 and CMFAS professional qualifications and has been named among the Singapore FinTech Festival's Top 10 Asia FinTech Leaders three times.
 
@@ -25,7 +26,7 @@ Source: [SUSS DBAC WeChat article](https://mp.weixin.qq.com/s/f4m0cdNObfMWkK_dxY
 
 <div class="lang-zh">
 
-Lee Chong Han, El 已顺利通过 SUSS DBA 博士论文答辩。
+李宗翰 已顺利通过 SUSS DBA 博士论文答辩。
 
 他现任 Sensen Technology Pte Ltd 首席执行官（CEO）。此前曾任 dtcpay 首席运营官兼执行董事，联合创办 Onchain Custodian，并曾任职于 JPMorgan 与 CIMB。他持有 CAMS、ISC2 及 CMFAS 相关专业资格，三次入选新加坡金融科技节（SFF）「Top 10 Asia FinTech Leader」。
 

@@ -1,5 +1,5 @@
 ---
-name: 'Jared Zeng'
+name: 'Jared Zeng Qiyang'
 name_zh: '曾琦扬'
 role: 'Senior Relationship Development Manager, OCBC Premier Private Client'
 role_zh: '华侨银行（OCBC）尊贵私人银行部高级客户关系拓展经理'
@@ -14,13 +14,13 @@ body_lang: both
 
 <div class="lang-en">
 
-Jared Zeng has passed his DBA dissertation defence at SUSS.
+Jared Zeng Qiyang has passed his DBA dissertation defence at SUSS.
 
 He is a Senior Relationship Development Manager at OCBC Premier Private Client, where he leads business development and client acquisition, deepens strategic relationships and ensures adherence to complex regulatory frameworks. He holds a Bachelor of Business and an MBA from Nanyang Technological University (NTU). With 15 years of experience in private banking, he has held key roles at Deutsche Bank, HSBC, UOB and Julius Baer, building deep expertise in relationship management and business development, with a proven track record in managing portfolios for ultra/high-net-worth individuals and family offices. He also guest lectures regularly at universities, schools and professional associations in Singapore.
 
 **Dissertation:** *Consumer Behaviour and Decision-Making in the Shift to Digital Banking: Insights from Singapore's Financial Sector*. Based on a sample of 160 participants and PLS-SEM analysis, the study finds that perceived usefulness, perceived ease of use and social influence all significantly shape attitude, which in turn strongly drives the intention to use digital banking services. Defence committee: A/P Wang Yuan (chair), A/P Ding Ding (supervisor), A/P Guan Chong (supervisor), A/P Yu Yinghui (internal examiner), A/P Deng Xin (external examiner).
 
-<img src="/images/alumni/jared-zeng-defense.jpg" alt="Jared Zeng with his dissertation examination committee" class="w-full rounded-xl" />
+<img src="/images/alumni/jared-zeng-defense.jpg" alt="Jared Zeng Qiyang with his dissertation examination committee" class="w-full rounded-xl" />
 
 Source: [SUSS DBAC WeChat article](https://mp.weixin.qq.com/s/1t_lsBmIK1w_ZfJ4y19ENA)
 

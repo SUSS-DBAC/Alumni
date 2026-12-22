@@ -1,5 +1,5 @@
 ---
-name: 'Li Wangjian'
+name: 'Jack Li Wangjian'
 name_zh: '李旺剑'
 role: 'Inaugural Co-President of DBAC (2023); fintech entrepreneur'
 role_zh: 'DBAC 首届联席主席（2023 年）；金融科技创业者'
@@ -12,13 +12,13 @@ body_lang: both
 
 <div class="lang-en">
 
-Li Wangjian was an inaugural Co-President of DBAC. A member of the first intake and first graduating cohort of the SUSS DBA, he served as co-president of the first DBAC alumni and student community together with Huang Qingxiang, a credit risk management specialist from DBS. On 28 February 2023, he delivered an address at the DBAC launch ceremony.
+Jack Li Wangjian was an inaugural Co-President of DBAC. A member of the first intake and first graduating cohort of the SUSS DBA, he served as co-president of the first DBAC alumni and student community together with Huang Qingxiang, a credit risk management specialist from DBS. On 28 February 2023, he delivered an address at the DBAC launch ceremony.
 
 He came from China and has worked in the fintech industry for 15 years. Five years before the address, he moved to Singapore to start a new venture and a new chapter of learning, from the NUS EMBA to the SUSS DBA — in his words, entrepreneurship and learning are not two parallel lines, but two sides of the same coin.
 
 In his launch address, inspired by Professor Wee Chow Hou's popular course on *The Art of War*, he set out the spirit of DBAC through Sun Zi's five factors — the Way, Heaven, Earth, the Commander and Method — as: holding to the Way, responding to the times, grounding in practice, attracting talent, and self-governance. He described DBAC's ultimate vision as building a platform for social good, a charging station for lifelong learning ("DBAC = DBA Charger"), a closed loop of industry-academia integration driven by entrepreneurship, a distributed high-end talent cluster across the Asia-Pacific, and a decentralised autonomous community.
 
-<img src="/images/alumni/li-wangjian-portrait.jpg" alt="Li Wangjian delivering his address at the DBAC launch ceremony" class="w-full rounded-xl" />
+<img src="/images/alumni/li-wangjian-portrait.jpg" alt="Jack Li Wangjian delivering his address at the DBAC launch ceremony" class="w-full rounded-xl" />
 
 Source: [SUSS DBAC WeChat article](https://mp.weixin.qq.com/s/I0OJwWga0gAHHbbNMsoSsw)
 

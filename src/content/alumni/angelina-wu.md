@@ -1,5 +1,5 @@
 ---
-name: 'Angelina Wu'
+name: 'Angelina Wu Lina'
 name_zh: '吴丽娜'
 role: 'Vice President and Director of Business Development, HWA International School; SUSS DBA student'
 role_zh: 'HWA 国际学校副总裁兼商务发展总监；SUSS DBA 在读学生'
@@ -12,13 +12,13 @@ body_lang: both
 
 <div class="lang-en">
 
-Angelina Wu is a Doctor of Business Administration (DBA) student at SUSS and Vice President and Director of Business Development at HWA International School. In 2025, she became a new face of SUSS in its China market publicity.
+Angelina Wu Lina is a Doctor of Business Administration (DBA) student at SUSS and Vice President and Director of Business Development at HWA International School. In 2025, she became a new face of SUSS in its China market publicity.
 
 With a strong academic foundation and exceptional cross-cultural leadership, she was appointed as one of the ambassadors for SUSS's revitalised "Dream, Dare, Do" brand philosophy, officially serving as the representative of SUSS postgraduate programmes in the China market for 2025. Her achievements align with SUSS's vision of cultivating future-ready leaders equipped with global perspectives, hands-on abilities and transformative impact.
 
 In her own words: "As an education leader in the international school sector, I was seeking a doctoral programme that combined academic rigour with practical relevance. Under the mentorship of my HOP, Prof. Wang Yue, and my supervisor, Prof. Lee Pui Mun, I was introduced to a new level of strategic thinking. Their guidance helped me move beyond surface-level challenges and equipped me with critical frameworks to approach complex issues with depth and clarity. The interdisciplinary skills and real-world insights I've gained through SUSS have empowered me to lead with greater purpose within my institution, while also contributing meaningfully to the broader education ecosystem."
 
-<img src="/images/alumni/angelina-wu-campaign.jpg" alt="Angelina Wu in the SUSS Brand 2.0 campaign" class="w-full rounded-xl" />
+<img src="/images/alumni/angelina-wu-campaign.jpg" alt="Angelina Wu Lina in the SUSS Brand 2.0 campaign" class="w-full rounded-xl" />
 
 Source: [SUSS DBAC WeChat article](https://mp.weixin.qq.com/s/Uyzv2sJS3fn5FcvfbwyBhA)
 

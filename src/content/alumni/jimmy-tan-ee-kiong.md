@@ -1,5 +1,5 @@
 ---
-name: 'Jimmy Tan Ee Kiong'
+name: 'Jim Tan Ee Kiong'
 name_zh: '陈奕强'
 role: 'Vice President, The Master''s Academy International'
 role_zh: 'The Master''s Academy International（国际大师学院）副总裁'
@@ -14,13 +14,13 @@ body_lang: both
 
 <div class="lang-en">
 
-Jimmy Tan Ee Kiong has passed his DBA dissertation defence at SUSS.
+Jim Tan Ee Kiong has passed his DBA dissertation defence at SUSS.
 
 He serves as Vice President at The Master's Academy International, a US-based higher education NGO with campuses in 19 countries, representing the organisation's President in the Asia-Pacific region in external relations, faculty development and advancement. Prior to this, he was Assistant Director of Communications and Partnerships at St Luke's ElderCare, Singapore's largest community care operator. He is a bilingual communicator and educator with 18+ years of experience in healthcare and education institutions in Singapore and California.
 
 **Dissertation:** *Cryptocurrency Philanthropy in Singapore Charities*. Through interviews with individuals with key knowledge in cryptocurrency, blockchain technology and donation administration, and a focus on the first four publicly known donations of cryptocurrency and digital assets in Singapore, the study offers insights into preparing charities — financially, technically and in governance — to receive digital assets as a common mode of donation. Defence committee: A/P Ding Ding (chair), Dr Lo Swee Won (supervisor), Professor David Lee (internal examiner), A/P Zhu Feida (external examiner).
 
-<img src="/images/alumni/jimmy-tan-ee-kiong-defense.jpg" alt="Jimmy Tan Ee Kiong with his dissertation examination committee" class="w-full rounded-xl" />
+<img src="/images/alumni/jimmy-tan-ee-kiong-defense.jpg" alt="Jim Tan Ee Kiong with his dissertation examination committee" class="w-full rounded-xl" />
 
 Source: [SUSS DBAC WeChat article](https://mp.weixin.qq.com/s/PA5R6nNBLm45vx1bg39EdQ)
 

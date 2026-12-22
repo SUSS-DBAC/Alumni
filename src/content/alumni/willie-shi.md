@@ -1,5 +1,5 @@
 ---
-name: 'Willie Shi'
+name: 'Willie Shi Jianzheng'
 name_zh: '石建政'
 role: 'Director, BLUE FUTURE Group; Associate Faculty, SUSS School of Business'
 role_zh: 'BLUE FUTURE 集团董事；SUSS 商学院兼职教师'
@@ -14,13 +14,13 @@ body_lang: both
 
 <div class="lang-en">
 
-Willie Shi has passed his DBA dissertation defence at SUSS, bringing his DBA journey to a successful conclusion.
+Willie Shi Jianzheng has passed his DBA dissertation defence at SUSS, bringing his DBA journey to a successful conclusion.
 
 He is a seasoned expert in financial technology with over 15 years of cross-sector and cross-regional experience. He currently serves as Director of BLUE FUTURE Group, leading innovation in digital finance, sustainable technology and frontier financial solutions. Before founding his ventures, he held senior positions at multinational corporations, including Senior Finance Manager at Huawei in the Middle East, where he led enterprise digital transformation projects, and Customer Manager at Apple in China. He is also an Associate Faculty at the SUSS School of Business, teaching at postgraduate level, with research interests in fintech, AI governance, digital assets and regulatory innovation. He holds an MSc in Finance from INSEAD and a bachelor's degree in finance from Dongbei University of Finance and Economics.
 
 **Dissertation:** *Digital Resilience Finance: Online Borrowing Behaviors and Patterns following Natural Disasters in Indonesia*. Combining proprietary loan-level data from a leading Indonesian online lending platform with national disaster records, the study finds that disasters significantly increase regional loan volumes and the number of new borrowers, with strong cross-regional spillover effects, and proposes a "Digital Resilience Finance" framework for agile fund allocation and risk mitigation in crises. Defence committee: A/P Yu Yinghui (chair), Dr Xu Weibiao (supervisor), Dr Ding Qinxu (internal examiner), A/P Yu Ziliang (external examiner).
 
-<img src="/images/alumni/willie-shi-defense.jpg" alt="Willie Shi with his dissertation examination committee" class="w-full rounded-xl" />
+<img src="/images/alumni/willie-shi-defense.jpg" alt="Willie Shi Jianzheng with his dissertation examination committee" class="w-full rounded-xl" />
 
 Source: [SUSS DBAC WeChat article](https://mp.weixin.qq.com/s/Mg6-rMa8xCRSaMf4_6hpaw)
 

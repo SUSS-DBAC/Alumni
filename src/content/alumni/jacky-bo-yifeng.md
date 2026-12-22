@@ -1,5 +1,6 @@
 ---
 name: 'Jacky Bo Yifeng'
+name_zh: '薄一峰'
 role: 'Senior Manager, Digital Transformation, Hays (China & Singapore)'
 role_zh: 'Hays（瀚纳仕）数字化转型高级经理，负责中国与新加坡市场'
 thesis: 'Best Practices to Implement the Zero Trust Architecture of Cybersecurity'
@@ -27,13 +28,13 @@ Source: [SUSS DBAC WeChat article](https://mp.weixin.qq.com/s/dY5xJodYgCaqb8vhWI
 
 <div class="lang-zh">
 
-Jacky Bo Yifeng 已顺利通过 SUSS DBA 博士论文答辩。
+薄一峰 已顺利通过 SUSS DBA 博士论文答辩。
 
 他现任 Hays（瀚纳仕）数字化转型高级经理，负责中国与新加坡市场，此前任职于 Microsoft（微软）。长期从事数字化转型、人才与组织变革相关工作。
 
 **博士论文：**《网络安全零信任架构实施的最佳实践》。
 
-<img src="/images/alumni/jacky-bo-yifeng-defense.jpg" alt="Jacky Bo Yifeng博士论文答辩现场" class="w-full rounded-xl" />
+<img src="/images/alumni/jacky-bo-yifeng-defense.jpg" alt="薄一峰博士论文答辩现场" class="w-full rounded-xl" />
 
 来源：[SUSS DBAC 微信公众号文章](https://mp.weixin.qq.com/s/dY5xJodYgCaqb8vhWIG4FQ)
 

@@ -1,5 +1,5 @@
 ---
-name: 'Stephen Ho'
+name: 'Stephen Ho Jia Jun'
 name_zh: '何家俊'
 role: 'Chief Executive Officer, SkyLab Group; President, third DBAC Executive Committee (2027–2028)'
 role_zh: 'SkyLab 集团首席执行官；DBAC 第三届执委会（2027–2028）会长'
@@ -14,13 +14,13 @@ body_lang: both
 
 <div class="lang-en">
 
-Stephen Ho, from the fourth batch of the SUSS DBA programme, passed his DBA dissertation defence on 18 March 2024. He serves as President of the third DBAC Executive Committee (2027–2028).
+Stephen Ho Jia Jun, from the fourth batch of the SUSS DBA programme, passed his DBA dissertation defence on 18 March 2024. He serves as President of the third DBAC Executive Committee (2027–2028).
 
 He is Chief Executive Officer of SkyLab Group, spearheading the implementation of large-scale 5G-ready enterprise-grade heterogeneous cloud computing solutions across telecommunications, data centres, AI as a Service, smart cities and strategic city management, maritime and logistics. He has more than 25 years of experience managing large-scale international business, city planning, design and technology consultancy, real estate investment and development, and project management, spanning China, South and Southeast Asia, the Middle East and Africa, and Latin America. He holds an MBA (High Honours) from the University of Chicago Booth School of Business, a master's and honours degree in electrical engineering from the National University of Singapore (NUS), and a Master of Arts (Contemporary China) from Nanyang Technological University. He is a member of IEEE and the Institution of Engineers Singapore, a Beta Gamma Sigma honour society member, and continues to serve in the Singapore Armed Forces as Commanding Officer of an Operationally Ready National Service battalion.
 
 **Dissertation:** *Empirical Investigation into Singapore Small and Medium Enterprises' Adoption of Big Data Analytics and the Corresponding Impact on Firm Performance*. The study finds that prior experience with government grants, top management support and organisational readiness significantly influence SME adoption of big data analytics, which brings significant informational, transactional and strategic business value, with market performance mediating the link to financial performance. Defence committee: A/P Marcus Lee (chair), Professor Wee Chow Hou (co-supervisor), Dr Wang Yue (co-supervisor), Dr Millie Su (internal examiner), Professor Foo Maw Der (external examiner).
 
-<img src="/images/alumni/stephen-ho-defense.jpg" alt="Stephen Ho with his dissertation examination committee" class="w-full rounded-xl" />
+<img src="/images/alumni/stephen-ho-defense.jpg" alt="Stephen Ho Jia Jun with his dissertation examination committee" class="w-full rounded-xl" />
 
 Source: [SUSS DBAC WeChat article](https://mp.weixin.qq.com/s/mTohiClEUUSY8nLP37WC4w)
 

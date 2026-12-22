@@ -1,5 +1,5 @@
 ---
-name: 'Yeo Hock Huat'
+name: 'Jason Yeo Hock Huat'
 name_zh: '姚福发'
 role: 'Founder, Singapore BOC Tech'
 role_zh: 'Singapore BOC Tech 创始人'
@@ -14,13 +14,13 @@ body_lang: both
 
 <div class="lang-en">
 
-Yeo Hock Huat has passed his DBA dissertation defence at SUSS.
+Jason Yeo Hock Huat has passed his DBA dissertation defence at SUSS.
 
 He is the founder of Singapore BOC Tech, with more than thirty years of experience in banking and fintech, previously serving as a Vice President at DBS. He holds a master's degree in Financial Engineering from the National University of Singapore (NUS).
 
 **Dissertation:** *An Exploration into Corporate Operational Praxis and the Path of Truth*.
 
-<img src="/images/alumni/yeo-hock-huat-group.jpg" alt="Yeo Hock Huat dissertation defence" class="w-full rounded-xl" />
+<img src="/images/alumni/yeo-hock-huat-group.jpg" alt="Jason Yeo Hock Huat dissertation defence" class="w-full rounded-xl" />
 
 Source: [SUSS DBAC WeChat article](https://mp.weixin.qq.com/s/FKeS51ZsGcPKVJmhoYns1g)
 

@@ -1,5 +1,5 @@
 ---
-name: 'Jacqueline Tan'
+name: 'Jacqueline Tan Siaw Siah'
 name_zh: '陈晓霞'
 role: 'Assistant Provost, Singapore University of Social Sciences (SUSS)'
 role_zh: '新加坡社科大学（SUSS）助理副教务长'
@@ -14,13 +14,13 @@ body_lang: both
 
 <div class="lang-en">
 
-Jacqueline Tan has passed her DBA dissertation defence at SUSS.
+Jacqueline Tan Siaw Siah has passed her DBA dissertation defence at SUSS.
 
 She is Assistant Provost at the Singapore University of Social Sciences (SUSS), where she oversees cross-school collaboration, academic staff career development and university-wide organisational transformation, and also serves as Director of the Provost's Office. She has more than twenty years of experience in education, previously leading academic operations, policy and curriculum development at UniSIM and taking part in its transformation into SUSS.
 
 **Dissertation:** *Economic Implications of Human Capital Leakage: Typology and Reversibility*. The study distinguishes involuntary from voluntary human capital leakage and quantifies their costs to the macroeconomy, productivity and innovation, and their long-term impact.
 
-<img src="/images/alumni/jacqueline-tan-group.jpg" alt="Jacqueline Tan dissertation defence" class="w-full rounded-xl" />
+<img src="/images/alumni/jacqueline-tan-group.jpg" alt="Jacqueline Tan Siaw Siah dissertation defence" class="w-full rounded-xl" />
 
 Source: [SUSS DBAC WeChat article](https://mp.weixin.qq.com/s/Y_ijO0DshLgY0AXN_0noxA)
 
