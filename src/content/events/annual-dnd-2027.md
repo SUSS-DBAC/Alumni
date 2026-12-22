@@ -19,6 +19,8 @@ Save the date! SUSS DBAC will hold its Annual Dinner & Dance on **Saturday, 27 F
 
 Formal invitation and registration details to follow. Please stay tuned, or email sussdba@gmail.com for enquiries.
 
+<p><a href="/events/annual-dnd-2027-register/" target="_blank" rel="noopener" class="inline-block rounded-lg bg-brand-950 px-6 py-3 font-bold text-white">Register &amp; Pay (Demo)</a></p>
+
 </div>
 
 <div class="lang-zh">
@@ -28,5 +30,7 @@ Formal invitation and registration details to follow. Please stay tuned, or emai
 敬请留意！SUSS DBAC 年度晚宴将于 **2027年2月27日（星期六）** 在 **千禧楼（花拉公园）** 举行，地址：Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664，靠近花拉公园地铁站。
 
 正式邀请函及报名详情将于稍后公布，敬请留意。如有疑问，请发邮件至 sussdba@gmail.com 咨询。
+
+<p><a href="/events/annual-dnd-2027-register/" target="_blank" rel="noopener" class="inline-block rounded-lg bg-brand-950 px-6 py-3 font-bold text-white">报名与付款（演示）</a></p>
 
 </div>

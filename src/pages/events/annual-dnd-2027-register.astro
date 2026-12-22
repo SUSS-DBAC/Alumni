@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Annual D&D 2027 — Registration & Payment (Demo) | SUSS DBAC"
+  description="Demo registration and payment page for the SUSS DBAC Annual Dinner & Dance 2027, for internal review and payment gateway application. Not yet open for registration."
+>
+  <section class="mx-auto max-w-[900px] px-4 py-10 md:py-16">
+    <div class="rounded-xl border-2 border-dashed border-amber-400 bg-amber-50 p-4 text-center">
+      <p class="font-bold text-amber-800">
+        <span class="lang-en">DEMO PAGE — Internal review only. Registration is not yet open and no payment will be collected.</span>
+        <span class="lang-zh">演示页面——仅供内部评审与支付通道申请。报名尚未开放，本页不会收取任何款项。</span>
+      </p>
+    </div>
+
+    <h1 class="mt-8 text-3xl font-bold text-brand-950">
+      <span class="lang-en">Annual Dinner &amp; Dance 2027 — Registration &amp; Payment</span>
+      <span class="lang-zh">2027 年度晚宴——报名与付款</span>
+    </h1>
+    <p class="mt-3 leading-relaxed text-slate-600">
+      <span class="lang-en">Saturday, 27 February 2027 · Qian Xi (Farrer Park) Restaurant, Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664. Organised by SUSS DBA Alumni &amp; Graduate Student Community (DBAC).</span>
+      <span class="lang-zh">2027年2月27日（星期六）· 千禧楼（花拉公园），Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664。主办：SUSS DBA 校友与研究生社群（DBAC）。</span>
+    </p>
+
+    <div class="mt-8 grid gap-8 md:grid-cols-2">
+      <div class="rounded-xl border border-slate-200 p-6">
+        <h2 class="text-xl font-bold text-brand-950">
+          <span class="lang-en">1. Registration Details</span>
+          <span class="lang-zh">1. 报名资料</span>
+        </h2>
+        <div class="mt-4 space-y-4 text-sm">
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">Full name (English)</span><span class="lang-zh">英文姓名</span> *</span>
+            <input type="text" placeholder="e.g. Wang Haiyang" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+          </label>
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">Chinese name (if any)</span><span class="lang-zh">中文姓名（如有）</span></span>
+            <input type="text" placeholder="例：王海洋" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+          </label>
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">DBA cohort / class</span><span class="lang-zh">DBA 班级</span></span>
+            <input type="text" placeholder="e.g. Class 10 / 第10班" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+          </label>
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">Email</span><span class="lang-zh">电子邮箱</span> *</span>
+            <input type="email" placeholder="name@example.com" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+          </label>
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">Mobile (WhatsApp)</span><span class="lang-zh">手机号码（WhatsApp）</span> *</span>
+            <input type="tel" placeholder="+65 XXXX XXXX" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+          </label>
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">Ticket type</span><span class="lang-zh">票种</span> *</span>
+            <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+              <option>DBAC Member / 会员 — S$ TBC</option>
+              <option>Guest / 嘉宾 — S$ TBC</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">Number of tickets</span><span class="lang-zh">票数</span> *</span>
+            <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">Guest name(s)</span><span class="lang-zh">嘉宾姓名</span></span>
+            <input type="text" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+          </label>
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">Dietary requirements</span><span class="lang-zh">饮食要求</span></span>
+            <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+              <option>None / 无</option>
+              <option>Vegetarian / 素食</option>
+              <option>Halal / 清真</option>
+              <option>Other (note in remarks) / 其他（请在备注说明）</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">Remarks</span><span class="lang-zh">备注</span></span>
+            <textarea rows="2" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></textarea>
+          </label>
+          <label class="flex items-start gap-2 text-slate-600">
+            <input type="checkbox" class="mt-1" />
+            <span>
+              <span class="lang-en">I agree to the registration terms, refund policy, and the use of my details for event administration.</span>
+              <span class="lang-zh">我同意报名条款与退款政策，并同意主办方将我的资料用于活动管理。</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 p-6">
+        <h2 class="text-xl font-bold text-brand-950">
+          <span class="lang-en">2. Payment</span>
+          <span class="lang-zh">2. 付款</span>
+        </h2>
+        <div class="mt-4 space-y-2 text-sm text-slate-600">
+          <p class="flex justify-between"><span><span class="lang-en">Ticket price</span><span class="lang-zh">票价</span></span><span>S$ TBC</span></p>
+          <p class="flex justify-between"><span><span class="lang-en">Quantity</span><span class="lang-zh">数量</span></span><span>× 1</span></p>
+          <p class="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-brand-950">
+            <span><span class="lang-en">Total payable</span><span class="lang-zh">应付总额</span></span><span>S$ TBC</span>
+          </p>
+        </div>
+
+        <div class="relative mx-auto mt-6 w-fit">
+          <img src="/images/mock-qr-demo.svg" alt="Demo QR code (not scannable for payment)" width="220" height="220" class="rounded-lg border border-slate-200" />
+          <span class="absolute inset-0 flex items-center justify-center">
+            <span class="rotate-[-18deg] rounded bg-red-600/90 px-4 py-1 text-xl font-extrabold tracking-widest text-white">DEMO</span>
+          </span>
+        </div>
+        <p class="mt-3 text-center text-sm text-slate-500">
+          <span class="lang-en">Scan to pay (demo QR code — not for payment).<br />Payment via Antom checkout: Alipay / PayNow / cards (subject to merchant approval).</span>
+          <span class="lang-zh">扫码付款（演示二维码，不可付款）。<br />经 Antom 收银台付款：支付宝 / PayNow / 银行卡（以商户开通为准）。</span>
+        </p>
+
+        <button type="button" class="mt-6 w-full cursor-not-allowed rounded-lg bg-brand-950 px-4 py-3 font-bold text-white opacity-60" disabled>
+          <span class="lang-en">Proceed to Payment (Demo)</span>
+          <span class="lang-zh">前往付款（演示）</span>
+        </button>
+
+        <div class="mt-6 space-y-2 text-xs leading-relaxed text-slate-500">
+          <p>
+            <span class="lang-en">Refund policy: to be announced with the formal invitation. A confirmation email will be sent after successful payment.</span>
+            <span class="lang-zh">退款政策：将随正式邀请函公布。付款成功后将发送确认邮件。</span>
+          </p>
+          <p>
+            <span class="lang-en">Enquiries: sussdba@gmail.com · Organiser: SUSS DBA Alumni &amp; Graduate Student Community (DBAC), 463 Clementi Road, Singapore 599494.</span>
+            <span class="lang-zh">咨询：sussdba@gmail.com · 主办方：SUSS DBA 校友与研究生社群（DBAC），463 Clementi Road, Singapore 599494。</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
