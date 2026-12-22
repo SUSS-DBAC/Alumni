@@ -19,9 +19,44 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <span class="lang-zh">2027 年度晚宴——报名与付款</span>
     </h1>
     <p class="mt-3 leading-relaxed text-slate-600">
-      <span class="lang-en">Saturday, 27 February 2027 · Qian Xi (Farrer Park) Restaurant, Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664. Organised by SUSS DBA Alumni &amp; Graduate Student Community (DBAC).</span>
-      <span class="lang-zh">2027年2月27日（星期六）· 千禧楼（花拉公园），Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664。主办：SUSS DBA 校友与研究生社群（DBAC）。</span>
+      <span class="lang-en">Reconnect with fellow DBA alumni, students and friends of SUSS. Every registration is a donation to the DBAC Activity Fund. Saturday, 27 February 2027 (time TBC) · Qian Xi (Farrer Park) Restaurant, Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664, near Farrer Park MRT. Registration closes: TBC. Seating is pre-assigned.</span>
+      <span class="lang-zh">与 DBA 校友、同学和 SUSS 师友相聚。每一份报名都是对 DBAC 活动基金的捐赠。2027年2月27日（星期六，时间待定）· 千禧楼（花拉公园），Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664，靠近花拉公园地铁站。报名截止：待定。座位预先安排。</span>
     </p>
+
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-xl border border-slate-200 p-5 text-center">
+        <p class="font-bold text-brand-950"><span class="lang-en">Individual</span><span class="lang-zh">个人</span></p>
+        <p class="mt-2 text-3xl font-extrabold text-brand-950">S$68</p>
+        <p class="mt-1 text-sm text-slate-500"><span class="lang-en">per member</span><span class="lang-zh">每位</span></p>
+      </div>
+      <div class="rounded-xl border border-slate-200 p-5 text-center">
+        <p class="font-bold text-brand-950"><span class="lang-en">With Guests</span><span class="lang-zh">携嘉宾</span></p>
+        <p class="mt-2 text-3xl font-extrabold text-brand-950">+S$188</p>
+        <p class="mt-1 text-sm text-slate-500"><span class="lang-en">per guest, e.g. 1 guest = S$256</span><span class="lang-zh">每位嘉宾，如 1 位 = S$256</span></p>
+      </div>
+      <div class="rounded-xl border-2 border-brand-950 p-5 text-center">
+        <p class="font-bold text-brand-950"><span class="lang-en">Table of 10</span><span class="lang-zh">整桌 10 人</span></p>
+        <p class="mt-2 text-3xl font-extrabold text-brand-950">S$8,888</p>
+        <p class="mt-1 text-sm text-slate-500"><span class="lang-en">you + 9 guests</span><span class="lang-zh">本人 + 9 位嘉宾</span></p>
+      </div>
+      <div class="rounded-xl border border-slate-200 p-5 text-center">
+        <p class="font-bold text-brand-950"><span class="lang-en">Donate Only</span><span class="lang-zh">仅捐款</span></p>
+        <p class="mt-2 text-3xl font-extrabold text-brand-950"><span class="lang-en">Any amount</span><span class="lang-zh">金额随意</span></p>
+        <p class="mt-1 text-sm text-slate-500"><span class="lang-en">can't attend this year</span><span class="lang-zh">今年无法出席</span></p>
+      </div>
+    </div>
+    <p class="mt-3 text-center text-xs text-slate-400">
+      <span class="lang-en">Draft pricing for internal review, to be confirmed by the Executive Committee.</span>
+      <span class="lang-zh">以上为内部评审草稿价目，待执委会确认。</span>
+    </p>
+
+    <ol class="mt-8 grid gap-4 text-sm text-slate-600 md:grid-cols-4">
+      <li class="rounded-xl bg-slate-50 p-4"><strong class="text-brand-950">1.</strong> <span class="lang-en">Fill in your details and choose an option.</span><span class="lang-zh">填写个人资料，选择报名方式。</span></li>
+      <li class="rounded-xl bg-slate-50 p-4"><strong class="text-brand-950">2.</strong> <span class="lang-en">Pay the amount shown via the payment checkout.</span><span class="lang-zh">按页面显示的金额完成付款。</span></li>
+      <li class="rounded-xl bg-slate-50 p-4"><strong class="text-brand-950">3.</strong> <span class="lang-en">Keep your transaction ID and payment confirmation.</span><span class="lang-zh">保存交易号与付款确认截图。</span></li>
+      <li class="rounded-xl bg-slate-50 p-4"><strong class="text-brand-950">4.</strong> <span class="lang-en">DBAC verifies your payment and emails your confirmation.</span><span class="lang-zh">DBAC 核对后发送确认邮件。</span></li>
+    </ol>
 
     <div class="mt-8 grid gap-8 md:grid-cols-2">
       <div class="rounded-xl border border-slate-200 p-6">
@@ -33,6 +68,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Full name (English)</span><span class="lang-zh">英文姓名</span> *</span>
             <input type="text" placeholder="e.g. Wang Haiyang" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <span class="mt-1 block text-xs text-slate-400"><span class="lang-en">Please use the same name as your payment, so we can match it.</span><span class="lang-zh">请与付款时的姓名一致，方便核对。</span></span>
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Chinese name (if any)</span><span class="lang-zh">中文姓名（如有）</span></span>
@@ -41,6 +77,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">DBA cohort / class</span><span class="lang-zh">DBA 班级</span></span>
             <input type="text" placeholder="e.g. Class 10 / 第10班" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+          </label>
+
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">I am attending as</span><span class="lang-zh">我的身份</span> *</span>
+            <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+              <option>DBA Alumnus/Alumna / DBA 校友</option>
+              <option>DBA Student / DBA 学生</option>
+              <option>EMBA Student / EMBA 学生</option>
+              <option>SUSS Staff / SUSS 员工</option>
+              <option>SUSS Faculty / SUSS 教职</option>
+              <option>Sponsor / 赞助人</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="font-medium text-slate-700"><span class="lang-en">Year of graduation</span><span class="lang-zh">毕业年份</span></span>
+            <input type="text" placeholder="e.g. 2026" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Email</span><span class="lang-zh">电子邮箱</span> *</span>
@@ -53,8 +105,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Ticket type</span><span class="lang-zh">票种</span> *</span>
             <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
-              <option>DBAC Member / 会员 — S$ TBC</option>
-              <option>Guest / 嘉宾 — S$ TBC</option>
+              <option>Individual / 个人 — S$68</option>
+              <option>With guests / 携嘉宾 — S$68 + S$188 per guest</option>
+              <option>Table of 10 / 整桌 10 人 — S$8,888</option>
+              <option>Donate only / 仅捐款 — any amount</option>
             </select>
           </label>
           <label class="block">
@@ -82,10 +136,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </label>
           <label class="flex items-start gap-2 text-slate-600">
             <input type="checkbox" class="mt-1" />
-            <span>
-              <span class="lang-en">I agree to the registration terms, refund policy, and the use of my details for event administration.</span>
-              <span class="lang-zh">我同意报名条款与退款政策，并同意主办方将我的资料用于活动管理。</span>
-            </span>
+            <span><span class="lang-en">The details above are accurate and all attendees have been declared.</span><span class="lang-zh">以上信息属实，所有出席者均已申报。</span></span>
+          </label>
+          <label class="flex items-start gap-2 text-slate-600">
+            <input type="checkbox" class="mt-1" />
+            <span><span class="lang-en">I understand seating is pre-assigned and all donations are non-refundable.</span><span class="lang-zh">我了解座位预先安排，所有捐款不予退还。</span></span>
+          </label>
+          <label class="flex items-start gap-2 text-slate-600">
+            <input type="checkbox" class="mt-1" />
+            <span><span class="lang-en">I agree to the Terms &amp; Conditions (TBC) and consent to DBAC using my personal data for event administration, including matching my registration against payment records. Data will be deleted after the event.</span><span class="lang-zh">我同意条款与条件（待公布），并同意 DBAC 将我的个人资料用于活动管理（包括与付款记录核对），资料在活动结束后删除。</span></span>
           </label>
         </div>
       </div>
@@ -96,10 +155,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <span class="lang-zh">2. 付款</span>
         </h2>
         <div class="mt-4 space-y-2 text-sm text-slate-600">
-          <p class="flex justify-between"><span><span class="lang-en">Ticket price</span><span class="lang-zh">票价</span></span><span>S$ TBC</span></p>
+          <p class="flex justify-between"><span><span class="lang-en">Ticket price</span><span class="lang-zh">票价</span></span><span>S$68</span></p>
           <p class="flex justify-between"><span><span class="lang-en">Quantity</span><span class="lang-zh">数量</span></span><span>× 1</span></p>
           <p class="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-brand-950">
-            <span><span class="lang-en">Total payable</span><span class="lang-zh">应付总额</span></span><span>S$ TBC</span>
+            <span><span class="lang-en">Total payable</span><span class="lang-zh">应付总额</span></span><span>S$68</span>
           </p>
         </div>
 
@@ -121,14 +180,58 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="mt-6 space-y-2 text-xs leading-relaxed text-slate-500">
           <p>
-            <span class="lang-en">Refund policy: to be announced with the formal invitation. A confirmation email will be sent after successful payment.</span>
-            <span class="lang-zh">退款政策：将随正式邀请函公布。付款成功后将发送确认邮件。</span>
+            <span class="lang-en">All donations are non-refundable. Donations above S$10 may qualify for tax deduction, subject to IRAS rules and confirmation. A confirmation email will be sent after successful payment; your table number will be sent nearer to the event.</span>
+            <span class="lang-zh">所有捐款不予退还。超过 10 新元的捐款或可扣税，以 IRAS 规定及最终确认为准。付款成功后将发送确认邮件，桌号会在活动前另行通知。</span>
           </p>
           <p>
             <span class="lang-en">Enquiries: sussdba@gmail.com · Organiser: SUSS DBA Alumni &amp; Graduate Student Community (DBAC), 463 Clementi Road, Singapore 599494.</span>
             <span class="lang-zh">咨询：sussdba@gmail.com · 主办方：SUSS DBA 校友与研究生社群（DBAC），463 Clementi Road, Singapore 599494。</span>
           </p>
         </div>
+      </div>
+    </div>
+
+    <div class="mt-12">
+      <h2 class="text-2xl font-bold text-brand-950">
+        <span class="lang-en">FAQ</span><span class="lang-zh">常见问题</span>
+      </h2>
+      <div class="mt-4 space-y-3">
+        <details class="rounded-xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-brand-950">
+            <span class="lang-en">Why do I register through a donation?</span><span class="lang-zh">为什么报名要通过捐款？</span>
+          </summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            <span class="lang-en">All event funds go through the DBAC Activity Fund at SUSS. Your donation confirms your seat and supports DBAC activities for every student.</span>
+            <span class="lang-zh">DBAC 的活动经费都通过 SUSS 的 DBAC 活动基金管理。您的捐款既是确认座位，也支持 DBAC 为同学们举办的各项活动。</span>
+          </p>
+        </details>
+        <details class="rounded-xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-brand-950">
+            <span class="lang-en">Can I change a guest's name?</span><span class="lang-zh">可以更换嘉宾姓名吗？</span>
+          </summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            <span class="lang-en">Yes, up to 14 days before the event, with written approval from DBAC.</span>
+            <span class="lang-zh">可以，需在活动前 14 天提出并经 DBAC 书面同意。</span>
+          </p>
+        </details>
+        <details class="rounded-xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-brand-950">
+            <span class="lang-en">I paid but closed the page. What should I do?</span><span class="lang-zh">已付款但关掉了页面怎么办？</span>
+          </summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            <span class="lang-en">Just open this page again and register with the transaction ID from your payment confirmation email; there is no need to pay again.</span>
+            <span class="lang-zh">重新打开本页报名即可，填写付款确认邮件里的交易号，无需再次付款。</span>
+          </p>
+        </details>
+        <details class="rounded-xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-brand-950">
+            <span class="lang-en">How do I contact DBAC?</span><span class="lang-zh">如何联系 DBAC？</span>
+          </summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            <span class="lang-en">Email sussdba@gmail.com. SUSS DBA Alumni &amp; Graduate Student Community (DBAC), 463 Clementi Road, Singapore 599494.</span>
+            <span class="lang-zh">请发邮件至 sussdba@gmail.com。SUSS DBA 校友与研究生社群（DBAC），463 Clementi Road, Singapore 599494。</span>
+          </p>
+        </details>
       </div>
     </div>
   </section>
