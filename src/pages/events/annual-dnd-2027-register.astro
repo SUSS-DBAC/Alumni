@@ -34,6 +34,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <p class="font-bold text-brand-950"><span class="lang-en">With Guests</span><span class="lang-zh">携嘉宾</span></p>
         <p class="mt-2 text-3xl font-extrabold text-brand-950">+S$188</p>
         <p class="mt-1 text-sm text-slate-500"><span class="lang-en">per guest, e.g. 1 guest = S$256</span><span class="lang-zh">每位嘉宾，如 1 位 = S$256</span></p>
+        <p class="mt-2 text-xs text-amber-700"><span class="lang-en">Bringing more than 2 family members/guests? Please contact DBAC to confirm first.</span><span class="lang-zh">携带亲属或嘉宾超过 2 位，请先与 DBAC 联系确认。</span></p>
       </div>
       <div class="rounded-xl border-2 border-brand-950 p-5 text-center">
         <p class="font-bold text-brand-950"><span class="lang-en">Table of 10</span><span class="lang-zh">整桌 10 人</span></p>
@@ -120,6 +121,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Guest name(s)</span><span class="lang-zh">嘉宾姓名</span></span>
             <input type="text" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <span class="mt-1 block rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800"><span class="lang-en">Bringing more than 2 family members or guests? Please contact DBAC (sussdba@gmail.com) to confirm before registering.</span><span class="lang-zh">携带亲属或嘉宾超过 2 位，请先与 DBAC 联系确认（sussdba@gmail.com）再报名。</span></span>
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Dietary requirements</span><span class="lang-zh">饮食要求</span></span>
@@ -203,6 +205,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <p class="mt-2 text-sm leading-relaxed text-slate-600">
             <span class="lang-en">All event funds go through the DBAC Activity Fund at SUSS. Your donation confirms your seat and supports DBAC activities for every student.</span>
             <span class="lang-zh">DBAC 的活动经费都通过 SUSS 的 DBAC 活动基金管理。您的捐款既是确认座位，也支持 DBAC 为同学们举办的各项活动。</span>
+          </p>
+        </details>
+        <details class="rounded-xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-brand-950">
+            <span class="lang-en">Can I bring more than 2 family members or guests?</span><span class="lang-zh">可以携带超过 2 位亲属或嘉宾吗？</span>
+          </summary>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            <span class="lang-en">Please contact DBAC (sussdba@gmail.com) to confirm before registering, so we can arrange seating.</span>
+            <span class="lang-zh">请先与 DBAC 联系确认（sussdba@gmail.com）再报名，以便安排座位。</span>
           </p>
         </details>
         <details class="rounded-xl border border-slate-200 p-5">
