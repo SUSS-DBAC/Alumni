@@ -1,12 +1,12 @@
 ---
 name: 'Bian Jiang'
 name_zh: '边疆'
-role: 'Managing Director, Wisdom Investment Holdings Co., Ltd.'
+role: 'Managing Director, Investwise Holdings Co., Ltd.'
 role_zh: '智慧投资控股有限公司董事经理'
 thesis: 'Calling and Dreams: A Study on the Vocational Calling of Students in the Context of the Upgrading and Transformation of Vocational Education in China'
 thesis_zh: '召唤与梦想：中国职业教育升级转型背景下的学生职业召唤研究'
 image: '/images/alumni/bian-jiang-portrait.jpg'
-excerpt: 'Managing Director of Wisdom Investment Holdings, focused on investments in technology, education and healthcare.'
+excerpt: 'Managing Director of Investwise Holdings, focused on investments in technology, education and healthcare.'
 excerpt_zh: '智慧投资控股有限公司董事经理，专注于科技、教育和医疗领域的投资以及相关工作。'
 publishStatus: published
 body_lang: both
@@ -16,7 +16,7 @@ body_lang: both
 
 Bian Jiang passed his DBA dissertation defence at SUSS on 8 February 2024, becoming the first DBA student to hold an in-person defence in the post-pandemic era, with many fellow students attending to observe.
 
-He is Managing Director of Wisdom Investment Holdings Co., Ltd. He completed his early education in Singapore and obtained a Master of Business Administration from the National University of Singapore Business School. He is dedicated to investments and related work in technology, education and healthcare.
+He is Managing Director of Investwise Holdings Co., Ltd. He completed his early education in Singapore and obtained a Master of Business Administration from the National University of Singapore Business School. He is dedicated to investments and related work in technology, education and healthcare.
 
 **Dissertation:** *Calling and Dreams: A Study on the Vocational Calling of Students in the Context of the Upgrading and Transformation of Vocational Education in China*. Using a questionnaire survey of students in video game vocational training classes, the study finds that a positive school atmosphere enhances students' vocational calling, with psychological empowerment playing a partial mediating role, and that perceived usefulness and ease of use of digital education support, and perceived policy intensity, significantly moderate the process. Defence committee: A/P Ding Ding (chair), Dr Wang Yue (supervisor), Dr Jiang Zhiying (internal examiner), Professor Chu Junhong (external examiner).
 
