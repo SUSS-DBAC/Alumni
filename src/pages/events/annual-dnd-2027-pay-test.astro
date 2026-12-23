@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Payment Sandbox Test | SUSS DBAC" description="Internal sandbox test page. No real payment.">
+  <meta name="robots" content="noindex" slot="head" />
+  <section class="mx-auto max-w-[800px] px-4 py-10">
+    <div class="rounded-xl border-2 border-dashed border-red-400 bg-red-50 p-4 text-center">
+      <p class="font-bold text-red-800">SANDBOX TEST — 沙箱测试页，不会收取真实款项。Internal use only.</p>
+    </div>
+    <h1 class="mt-8 text-2xl font-bold text-brand-950">Antom 嵌入式收银台 · 沙箱测试</h1>
+    <p class="mt-2 text-slate-600">测试金额 S$68（个人票）。点按钮后，下方内嵌 Antom 收银台（沙箱环境）。</p>
+    <button id="pay-btn" class="mt-6 rounded-lg bg-brand-950 px-6 py-3 font-bold text-white">开始测试付款 S$68</button>
+    <p id="pay-status" class="mt-4 text-sm text-slate-600"></p>
+    <div id="ckp-embed-wrapper" class="mt-6"></div>
+  </section>
+  <script src="https://js.antom.com/v2/ams-checkout.js" is:inline></script>
+  <script is:inline>
+    const btn = document.getElementById('pay-btn');
+    const status = document.getElementById('pay-status');
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      status.textContent = '正在创建支付会话…';
+      try {
+        const r = await fetch('/api/antom/create-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amountSgd: 68 }),
+        });
+        const data = await r.json();
+        if (!data.paymentSessionData) {
+          status.textContent = '创建会话失败：' + JSON.stringify(data.result || data);
+          btn.disabled = false;
+          return;
+        }
+        status.textContent = '会话已创建，正在加载收银台…';
+        const checkoutApp = new window.AMSCheckoutPage({
+          environment: 'sandbox',
+          onEventCallback: ({ code, message }) => {
+            status.textContent = '收银台事件：' + code + (message ? ' — ' + message : '');
+          },
+        });
+        await checkoutApp.mountComponent({ sessionData: data.paymentSessionData }, '#ckp-embed-wrapper');
+        status.textContent = '收银台已加载，请在下方选择付款方式（沙箱）。';
+      } catch (e) {
+        status.textContent = '出错：' + e.message;
+        btn.disabled = false;
+      }
+    });
+  </script>
+</BaseLayout>
