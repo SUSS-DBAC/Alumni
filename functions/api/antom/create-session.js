@@ -23,7 +23,7 @@ export async function onRequestPost({ request, env }) {
     paymentNotifyUrl: origin + '/api/antom/notify',
     order: {
       referenceOrderId: id,
-      orderDescription: input.description || 'DBAC2027年会',
+      orderDescription: input.description || 'SUSS DBAC Annual Dinner 2027',
       orderAmount: { currency: 'SGD', value: cents },
       buyer: { referenceBuyerId: 'dbac-test-buyer' },
     },
