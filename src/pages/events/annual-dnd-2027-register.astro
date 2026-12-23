@@ -171,6 +171,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <span class="lang-en">Pay via Giving.sg (credit card, tax deduction may apply)</span>
           <span class="lang-zh">通过 Giving.sg 付款（信用卡，或可扣税）</span>
         </button>
+        <p class="mt-2 text-xs text-slate-500"><span class="lang-en">On Giving.sg, please donate the exact ticket amount shown above and use the same name as your registration.</span><span class="lang-zh">在 Giving.sg 请按上方应付金额捐款，姓名与报名一致，方便核对。</span></p>
+        <div class="mt-4 rounded-lg bg-slate-50 p-4">
+          <p class="text-sm font-medium text-slate-700"><span class="lang-en">Already paid via Giving.sg? Enter your transaction ID</span><span class="lang-zh">已通过 Giving.sg 付款？回填交易号</span></p>
+          <input id="bfEmail" type="email" placeholder="Email / 报名邮箱" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          <input id="bfTxn" type="text" placeholder="Giving.sg transaction ID / 交易号" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          <button id="bfBtn" type="button" class="mt-2 w-full rounded-lg bg-slate-700 px-4 py-2 text-sm font-bold text-white"><span class="lang-en">Submit</span><span class="lang-zh">提交</span></button>
+        </div>
 
         <div class="mt-6 space-y-2 text-xs leading-relaxed text-slate-500">
           <p>
@@ -256,6 +263,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       calc();$('nameEn').scrollIntoView({behavior:'smooth',block:'center'});$('nameEn').focus({preventScroll:true});
     }));
     if(new URLSearchParams(location.search).get('paid')){alert('付款完成，感谢您的报名！/ Payment completed. Thank you for registering!');}
+    $('bfBtn').addEventListener('click',async()=>{
+      if(!$('bfEmail').value.trim()||!$('bfTxn').value.trim())return alert('请填写邮箱和交易号 / Please enter email and transaction ID');
+      const r=await fetch('/api/giving-backfill',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('bfEmail').value.trim(),transactionId:$('bfTxn').value.trim()})});
+      const d=await r.json();alert(d.ok?'已记录，感谢！我们核对后发确认邮件。/ Recorded, thank you!':'提交失败，请重试');
+    });
     $('givingBtn').addEventListener('click',async()=>{
       if(!$('nameEn').value.trim()&&!$('nameZh').value.trim())return alert('请填写姓名 / Please enter your name');
       if(!$('email').value.trim())return alert('请填写邮箱 / Please enter your email');
