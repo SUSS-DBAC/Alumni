@@ -25,23 +25,23 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-xl border border-slate-200 p-5 text-center">
+      <div data-ticket="individual" data-guests="0" class="price-card cursor-pointer transition hover:border-brand-950 rounded-xl border border-slate-200 p-5 text-center">
         <p class="font-bold text-brand-950"><span class="lang-en">Individual</span><span class="lang-zh">个人</span></p>
         <p class="mt-2 text-3xl font-extrabold text-brand-950">S$68</p>
         <p class="mt-1 text-sm text-slate-500"><span class="lang-en">per member</span><span class="lang-zh">每位</span></p>
       </div>
-      <div class="rounded-xl border border-slate-200 p-5 text-center">
+      <div data-ticket="individual" data-guests="1" class="price-card cursor-pointer transition hover:border-brand-950 rounded-xl border border-slate-200 p-5 text-center">
         <p class="font-bold text-brand-950"><span class="lang-en">With Guests</span><span class="lang-zh">携嘉宾</span></p>
         <p class="mt-2 text-3xl font-extrabold text-brand-950">+S$168</p>
         <p class="mt-1 text-sm text-slate-500"><span class="lang-en">per guest, e.g. you + 1 guest = S$68 + S$168 = S$236 in total</span><span class="lang-zh">每位嘉宾，如本人 + 1 位嘉宾 = S$68 + S$168，两人共 S$236</span></p>
         <p class="mt-2 text-xs text-amber-700"><span class="lang-en">Bringing more than 2 family members/guests? Please contact DBAC to confirm first.</span><span class="lang-zh">携带亲属或嘉宾超过 2 位，请先与 DBAC 联系确认。</span></p>
       </div>
-      <div class="rounded-xl border-2 border-brand-950 p-5 text-center">
+      <div data-ticket="table" data-guests="0" class="price-card cursor-pointer transition hover:border-brand-950 rounded-xl border-2 border-brand-950 p-5 text-center">
         <p class="font-bold text-brand-950"><span class="lang-en">Table of 10</span><span class="lang-zh">整桌 10 人</span></p>
         <p class="mt-2 text-3xl font-extrabold text-brand-950">S$8,888</p>
         <p class="mt-1 text-sm text-slate-500"><span class="lang-en">you + 9 guests</span><span class="lang-zh">本人 + 9 位嘉宾</span></p>
       </div>
-      <div class="rounded-xl border border-slate-200 p-5 text-center">
+      <div data-ticket="donate" data-guests="0" class="price-card cursor-pointer transition hover:border-brand-950 rounded-xl border border-slate-200 p-5 text-center">
         <p class="font-bold text-brand-950"><span class="lang-en">Donate Only</span><span class="lang-zh">仅捐款</span></p>
         <p class="mt-2 text-3xl font-extrabold text-brand-950"><span class="lang-en">Any amount</span><span class="lang-zh">金额随意</span></p>
         <p class="mt-1 text-sm text-slate-500"><span class="lang-en">can't attend this year</span><span class="lang-zh">今年无法出席</span></p>
@@ -250,6 +250,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       $('priceLine').textContent=t==='table'?'S$8,888':t==='donate'?'S$'+amt:'S$68'+(g?' + '+g+' × S$168':'');
       $('totalLine').textContent='S$'+amt.toLocaleString();return amt;}
     ['ticketType','guestCount','donateAmount'].forEach(id=>$(id).addEventListener('input',calc));calc();
+    document.querySelectorAll('.price-card').forEach(c=>c.addEventListener('click',()=>{
+      document.querySelectorAll('.price-card').forEach(x=>x.classList.remove('ring-2','ring-brand-950','bg-slate-50'));
+      c.classList.add('ring-2','ring-brand-950','bg-slate-50');
+      $('ticketType').value=c.dataset.ticket;
+      if(c.dataset.ticket==='individual')$('guestCount').value=c.dataset.guests;
+      calc();$('nameEn').scrollIntoView({behavior:'smooth',block:'center'});$('nameEn').focus({preventScroll:true});
+    }));
     if(new URLSearchParams(location.search).get('paid')){alert('付款完成，感谢您的报名！/ Payment completed. Thank you for registering!');}
     $('payBtn').addEventListener('click',async()=>{
       const amt=calc();
