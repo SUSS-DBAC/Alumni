@@ -68,21 +68,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <div class="mt-4 space-y-4 text-sm">
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Full name (English)</span><span class="lang-zh">英文姓名</span> *</span>
-            <input type="text" placeholder="e.g. Wang Haiyang" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <input id="nameEn" type="text" placeholder="e.g. Wang Haiyang" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
             <span class="mt-1 block text-xs text-slate-400"><span class="lang-en">Please use the same name as your payment, so we can match it.</span><span class="lang-zh">请与付款时的姓名一致，方便核对。</span></span>
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Chinese name (if any)</span><span class="lang-zh">中文姓名（如有）</span></span>
-            <input type="text" placeholder="例：王海洋" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <input id="nameZh" type="text" placeholder="例：王海洋" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">DBA cohort / class</span><span class="lang-zh">DBA 班级</span></span>
-            <input type="text" placeholder="e.g. Class 10 / 第10班" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <input id="cohort" type="text" placeholder="e.g. Class 10 / 第10班" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
           </label>
 
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">I am attending as</span><span class="lang-zh">我的身份</span> *</span>
-            <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+            <select id="identity" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
               <option>DBA Alumnus/Alumna / DBA 校友</option>
               <option>DBA Student / DBA 学生</option>
               <option>EMBA Student / EMBA 学生</option>
@@ -93,39 +93,43 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Year of graduation</span><span class="lang-zh">毕业年份</span></span>
-            <input type="text" placeholder="e.g. 2026" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <input id="gradYear" type="text" placeholder="e.g. 2026" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Email</span><span class="lang-zh">电子邮箱</span> *</span>
-            <input type="email" placeholder="name@example.com" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <input id="email" type="email" placeholder="name@example.com" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Mobile (WhatsApp)</span><span class="lang-zh">手机号码（WhatsApp）</span> *</span>
-            <input type="tel" placeholder="+65 XXXX XXXX" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <input id="mobile" type="tel" placeholder="+65 XXXX XXXX" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Ticket type</span><span class="lang-zh">票种</span> *</span>
-            <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
-              <option>Individual / 个人 — S$68</option>
-              <option>With guests / 携嘉宾 — S$68 + S$168 per guest</option>
-              <option>Table of 10 / 整桌 10 人 — S$8,888</option>
-              <option>Donate only / 仅捐款 — any amount</option>
+            <select id="ticketType" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+              <option value="individual">Individual / 个人 — S$68</option>
+              <option value="individual">With guests / 携嘉宾 — S$68 + S$168 per guest</option>
+              <option value="table">Table of 10 / 整桌 10 人 — S$8,888</option>
+              <option value="donate">Donate only / 仅捐款 — any amount</option>
             </select>
           </label>
+          <label class="block" id="donateWrap" style="display:none">
+            <span class="font-medium text-slate-700"><span class="lang-en">Donation amount (S$)</span><span class="lang-zh">捐款金额（新元）</span></span>
+            <input id="donateAmount" type="number" min="1" placeholder="e.g. 100" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+          </label>
           <label class="block">
-            <span class="font-medium text-slate-700"><span class="lang-en">Number of tickets</span><span class="lang-zh">票数</span> *</span>
-            <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
-              <option>1</option><option>2</option><option>3</option><option>4</option>
+            <span class="font-medium text-slate-700"><span class="lang-en">Number of guests</span><span class="lang-zh">嘉宾人数</span> *</span>
+            <select id="guestCount" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+              <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
             </select>
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Guest name(s)</span><span class="lang-zh">嘉宾姓名</span></span>
-            <input type="text" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <input id="guestNames" type="text" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
             <span class="mt-1 block rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800"><span class="lang-en">Bringing more than 2 family members or guests? Please contact DBAC (sussdba@gmail.com) to confirm before registering.</span><span class="lang-zh">携带亲属或嘉宾超过 2 位，请先与 DBAC 联系确认（sussdba@gmail.com）再报名。</span></span>
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Dietary requirements</span><span class="lang-zh">饮食要求</span></span>
-            <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+            <select id="dietary" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
               <option>None / 无</option>
               <option>Vegetarian / 素食</option>
               <option>Halal / 清真</option>
@@ -134,18 +138,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Remarks</span><span class="lang-zh">备注</span></span>
-            <textarea rows="2" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></textarea>
+            <textarea id="remarks" rows="2" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></textarea>
           </label>
           <label class="flex items-start gap-2 text-slate-600">
-            <input type="checkbox" class="mt-1" />
+            <input type="checkbox" class="consent mt-1" />
             <span><span class="lang-en">The details above are accurate and all attendees have been declared.</span><span class="lang-zh">以上信息属实，所有出席者均已申报。</span></span>
           </label>
           <label class="flex items-start gap-2 text-slate-600">
-            <input type="checkbox" class="mt-1" />
+            <input type="checkbox" class="consent mt-1" />
             <span><span class="lang-en">I understand seating is pre-assigned and all donations are non-refundable.</span><span class="lang-zh">我了解座位预先安排，所有捐款不予退还。</span></span>
           </label>
           <label class="flex items-start gap-2 text-slate-600">
-            <input type="checkbox" class="mt-1" />
+            <input type="checkbox" class="consent mt-1" />
             <span><span class="lang-en">I agree to the Terms &amp; Conditions (TBC) and consent to DBAC using my personal data for event administration, including matching my registration against payment records. Data will be deleted after the event.</span><span class="lang-zh">我同意条款与条件（待公布），并同意 DBAC 将我的个人资料用于活动管理（包括与付款记录核对），资料在活动结束后删除。</span></span>
           </label>
         </div>
@@ -157,27 +161,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <span class="lang-zh">2. 付款</span>
         </h2>
         <div class="mt-4 space-y-2 text-sm text-slate-600">
-          <p class="flex justify-between"><span><span class="lang-en">Ticket price</span><span class="lang-zh">票价</span></span><span>S$68</span></p>
-          <p class="flex justify-between"><span><span class="lang-en">Quantity</span><span class="lang-zh">数量</span></span><span>× 1</span></p>
+          <p class="flex justify-between"><span><span class="lang-en">Ticket price</span><span class="lang-zh">票价</span></span><span id="priceLine">S$68</span></p>
           <p class="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-brand-950">
-            <span><span class="lang-en">Total payable</span><span class="lang-zh">应付总额</span></span><span>S$68</span>
+            <span><span class="lang-en">Total payable</span><span class="lang-zh">应付总额</span></span><span id="totalLine">S$68</span>
           </p>
         </div>
-
-        <div class="relative mx-auto mt-6 w-fit">
-          <img src="/images/mock-qr-demo.svg" alt="Demo QR code (not scannable for payment)" width="220" height="220" class="rounded-lg border border-slate-200" />
-          <span class="absolute inset-0 flex items-center justify-center">
-            <span class="rotate-[-18deg] rounded bg-red-600/90 px-4 py-1 text-xl font-extrabold tracking-widest text-white">DEMO</span>
-          </span>
-        </div>
         <p class="mt-3 text-center text-sm text-slate-500">
-          <span class="lang-en">Three payment methods: <strong>Credit card via Giving.sg</strong> (donation to the DBAC Activity Fund; link to be announced; tax deduction may apply), <strong>PayNow</strong>, and <strong>WeChat Pay / Alipay</strong> (processed via the Alipay platform). Demo QR code above — not for payment.</span>
-          <span class="lang-zh">三种付款方式：<strong>Giving.sg 信用卡捐款</strong>（捐入 DBAC 活动基金，链接待公布，或可扣税）、<strong>PayNow</strong>、<strong>微信支付 / 支付宝</strong>（通过 Alipay 平台付款）。上方为演示二维码，不可付款。</span>
+          <span class="lang-en">Three payment methods: <strong>Credit card via Giving.sg</strong> (donation to the DBAC Activity Fund; link to be announced; tax deduction may apply), <strong>PayNow</strong>, and <strong>WeChat Pay / Alipay</strong> (processed via the Alipay platform). You will be redirected to a secure checkout.</span>
+          <span class="lang-zh">三种付款方式：<strong>Giving.sg 信用卡捐款</strong>（捐入 DBAC 活动基金，链接待公布，或可扣税）、<strong>PayNow</strong>、<strong>微信支付 / 支付宝</strong>（通过 Alipay 平台付款）。点下方按钮跳转安全收银台付款。</span>
         </p>
 
-        <button type="button" class="mt-6 w-full cursor-not-allowed rounded-lg bg-brand-950 px-4 py-3 font-bold text-white opacity-60" disabled>
-          <span class="lang-en">Proceed to Payment (Demo)</span>
-          <span class="lang-zh">前往付款（演示）</span>
+        <button id="payBtn" type="button" class="mt-6 w-full rounded-lg bg-brand-950 px-4 py-3 font-bold text-white">
+          <span class="lang-en">Proceed to Payment</span>
+          <span class="lang-zh">前往付款</span>
         </button>
 
         <div class="mt-6 space-y-2 text-xs leading-relaxed text-slate-500">
@@ -246,4 +242,29 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
     </div>
   </section>
+<script is:inline>
+    const $=id=>document.getElementById(id);
+    function calc(){const t=$('ticketType').value,g=parseInt($('guestCount').value)||0;
+      $('donateWrap').style.display=t==='donate'?'block':'none';
+      let amt=t==='table'?8888:t==='donate'?(Number($('donateAmount').value)||0):68+g*168;
+      $('priceLine').textContent=t==='table'?'S$8,888':t==='donate'?'S$'+amt:'S$68'+(g?' + '+g+' × S$168':'');
+      $('totalLine').textContent='S$'+amt.toLocaleString();return amt;}
+    ['ticketType','guestCount','donateAmount'].forEach(id=>$(id).addEventListener('input',calc));calc();
+    if(new URLSearchParams(location.search).get('paid')){alert('付款完成，感谢您的报名！/ Payment completed. Thank you for registering!');}
+    $('payBtn').addEventListener('click',async()=>{
+      const amt=calc();
+      if(!$('nameEn').value.trim()&&!$('nameZh').value.trim())return alert('请填写姓名 / Please enter your name');
+      if(!$('email').value.trim())return alert('请填写邮箱 / Please enter your email');
+      if(amt<=0)return alert('请填写金额 / Please enter an amount');
+      if(document.querySelectorAll('.consent:not(:checked)').length)return alert('请勾选三项确认 / Please tick all three boxes');
+      $('payBtn').disabled=true;$('payBtn').textContent='处理中… / Processing…';
+      try{const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        nameEn:$('nameEn').value,nameZh:$('nameZh').value,cohort:$('cohort').value,identity:$('identity').value,
+        gradYear:$('gradYear').value,email:$('email').value,mobile:$('mobile').value,ticketType:$('ticketType').value,
+        guestCount:$('guestCount').value,guestNames:$('guestNames').value,dietary:$('dietary').value,
+        remarks:$('remarks').value,donateAmount:$('donateAmount').value})});
+        const d=await r.json();if(d.checkoutUrl)location.href=d.checkoutUrl;else throw new Error(d.error||'error');
+      }catch(e){alert('提交失败，请重试或联系 sussdba@gmail.com / Submission failed, please retry');$('payBtn').disabled=false;}
+    });
+  </script>
 </BaseLayout>
