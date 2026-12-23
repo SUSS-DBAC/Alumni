@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="报名名单（管理员）" description="DBAC Annual D&D 2027 registrations admin">
+  <meta name="robots" content="noindex" slot="head" />
+  <main class="mx-auto max-w-[1100px] px-4 py-10">
+    <h1 class="text-2xl font-bold text-brand-950">年度晚宴报名名单</h1>
+    <div class="mt-4 flex gap-2">
+      <input id="token" type="password" placeholder="管理员口令" class="rounded-lg border border-slate-300 px-3 py-2" />
+      <button id="load" class="rounded-lg bg-brand-950 px-4 py-2 font-bold text-white">查看</button>
+      <label class="flex items-center gap-1 text-sm"><input id="paidOnly" type="checkbox" checked /> 只看已付款</label>
+    </div>
+    <p id="summary" class="mt-4 text-sm text-slate-600"></p>
+    <div class="mt-4 overflow-x-auto"><table class="w-full text-left text-sm">
+      <thead><tr class="border-b"><th class="py-2 pr-3">姓名</th><th class="pr-3">邮箱</th><th class="pr-3">手机</th><th class="pr-3">票种</th><th class="pr-3">嘉宾</th><th class="pr-3">金额</th><th class="pr-3">状态</th><th>方式</th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+  </main>
+  <script is:inline>
+    let data=[];
+    function render(){const paid=document.getElementById('paidOnly').checked;
+      const list=data.filter(r=>!paid||r.payment_status==='paid');
+      document.getElementById('summary').textContent='共 '+list.length+' 条，已付款总额 S$'+list.filter(r=>r.payment_status==='paid').reduce((a,r)=>a+(r.amount_sgd||0),0).toLocaleString();
+      document.getElementById('rows').innerHTML=list.map(r=>'<tr class="border-b"><td class="py-2 pr-3">'+(r.name_zh||'')+' '+(r.name_en||'')+'</td><td class="pr-3">'+(r.email||'')+'</td><td class="pr-3">'+(r.mobile||'')+'</td><td class="pr-3">'+(r.ticket_type||'')+'</td><td class="pr-3">'+(r.guest_names||'')+'</td><td class="pr-3">S$'+(r.amount_sgd||0)+'</td><td class="pr-3">'+(r.payment_status==='paid'?'✅ 已付款':r.payment_status)+'</td><td>'+(r.payment_method||'')+'</td></tr>').join('');}
+    document.getElementById('paidOnly').addEventListener('change',render);
+    document.getElementById('load').addEventListener('click',async()=>{
+      const t=document.getElementById('token').value;
+      const r=await fetch('/api/admin/registrations?token='+encodeURIComponent(t));
+      const d=await r.json();if(!r.ok)return alert('口令不正确');
+      data=d.registrations;render();});
+  </script>
+</BaseLayout>
