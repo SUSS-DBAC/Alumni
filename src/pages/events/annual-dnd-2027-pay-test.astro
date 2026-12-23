@@ -5,11 +5,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <meta name="robots" content="noindex" slot="head" />
   <section class="mx-auto max-w-[800px] px-4 py-10">
     <div class="rounded-xl border-2 border-dashed border-red-400 bg-red-50 p-4 text-center">
-      <p class="font-bold text-red-800">SANDBOX TEST — 沙箱测试页，不会收取真实款项。Internal use only.</p>
+      <p class="font-bold text-red-800">PRODUCTION TEST — 正式环境小额测试，将收取真实 S$1。Internal use only.</p>
     </div>
-    <h1 class="mt-8 text-2xl font-bold text-brand-950">Antom 嵌入式收银台 · 沙箱测试</h1>
-    <p class="mt-2 text-slate-600">测试金额 S$68（个人票）。点按钮后，下方内嵌 Antom 收银台（沙箱环境）。</p>
-    <button id="pay-btn" class="mt-6 rounded-lg bg-brand-950 px-6 py-3 font-bold text-white">开始测试付款 S$68</button>
+    <h1 class="mt-8 text-2xl font-bold text-brand-950">Antom 嵌入式收银台 · 正式环境测试</h1>
+    <p class="mt-2 text-slate-600">测试金额 S$1（真钱小额测试）。点按钮后，下方内嵌 Antom 收银台（正式环境）。</p>
+    <button id="pay-btn" class="mt-6 rounded-lg bg-brand-950 px-6 py-3 font-bold text-white">开始测试付款 S$1</button>
     <p id="pay-status" class="mt-4 text-sm text-slate-600"></p>
     <div id="ckp-embed-wrapper" class="mt-6"></div>
   </section>
@@ -24,7 +24,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         const r = await fetch('/api/antom/create-session', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ amountSgd: 68 }),
+          body: JSON.stringify({ amountSgd: 1 }),
         });
         const data = await r.json();
         if (!data.paymentSessionData) {
@@ -34,13 +34,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         }
         status.textContent = '会话已创建，正在加载收银台…';
         const checkoutApp = new window.AMSCheckoutPage({
-          environment: 'sandbox',
+          environment: 'prod',
           onEventCallback: ({ code, message }) => {
             status.textContent = '收银台事件：' + code + (message ? ' — ' + message : '');
           },
         });
         await checkoutApp.mountComponent({ sessionData: data.paymentSessionData }, '#ckp-embed-wrapper');
-        status.textContent = '收银台已加载，请在下方选择付款方式（沙箱）。';
+        status.textContent = '收银台已加载，请在下方选择付款方式。';
       } catch (e) {
         status.textContent = '出错：' + e.message;
         btn.disabled = false;

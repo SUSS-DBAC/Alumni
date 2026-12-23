@@ -1,10 +1,10 @@
 import { ANTOM_CLIENT_ID, ANTOM_GATEWAY, signContent, nowIso } from './_antom.js';
 
 // POST /api/antom/create-session  { amountSgd: number, description?: string }
-// Sandbox only: creates an Antom Checkout Page payment session.
+// Production: creates an Antom Checkout Page payment session.
 export async function onRequestPost({ request, env }) {
-  if (!env.ANTOM_SANDBOX_PRIVATE_KEY) {
-    return Response.json({ error: 'ANTOM_SANDBOX_PRIVATE_KEY secret not configured' }, { status: 500 });
+  if (!env.ANTOM_PRIVATE_KEY) {
+    return Response.json({ error: 'ANTOM_PRIVATE_KEY secret not configured' }, { status: 500 });
   }
   let input = {};
   try { input = await request.json(); } catch {}
@@ -23,15 +23,15 @@ export async function onRequestPost({ request, env }) {
     paymentNotifyUrl: origin + '/api/antom/notify',
     order: {
       referenceOrderId: id,
-      orderDescription: input.description || 'SUSS DBAC Annual Dinner 2027 (sandbox test)',
+      orderDescription: input.description || 'DBAC2027年会',
       orderAmount: { currency: 'SGD', value: cents },
       buyer: { referenceBuyerId: 'dbac-test-buyer' },
     },
   });
-  const uri = '/ams/sandbox/api/v1/payments/createPaymentSession';
+  const uri = '/ams/api/v1/payments/createPaymentSession';
   const requestTime = nowIso();
   const content = `POST ${uri}\n${ANTOM_CLIENT_ID}.${requestTime}.${body}`;
-  const signature = await signContent(env.ANTOM_SANDBOX_PRIVATE_KEY, content);
+  const signature = await signContent(env.ANTOM_PRIVATE_KEY, content);
   const resp = await fetch(ANTOM_GATEWAY + uri, {
     method: 'POST',
     headers: {

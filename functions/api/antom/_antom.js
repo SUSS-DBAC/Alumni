@@ -1,7 +1,7 @@
 // Antom sandbox helpers: RSA256 signing / verification via WebCrypto.
-export const ANTOM_CLIENT_ID = 'SANDBOX_5YJ06S310SJV01411';
+export const ANTOM_CLIENT_ID = '5YJ06S310SJV01411';
 export const ANTOM_GATEWAY = 'https://open-sea-global.alipay.com';
-export const ANTOM_PUBLIC_KEY_B64 = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn98CMoxC6kcaAcC8w9M+AHG6P7ljL9CZY2R7Cahkm6zKBqEUQDsel2XHjZ+eHvJ7mrAYFI63NF4fSi8zmDVUZ1QvpbR1KuBWdc2KUw1hwI5Ve5ya4T6koBuWYazc9OH8zObSB4CCWWhmzfz/3BhEl4qO3h/Iad6dElZcS/3XY2viZ7tdSrCaZvAKsuindEtQzOxX8djR/j4z7fCvVzF22YOvOUkpClUsAe5SkcIQoVuoh9dvjkemyVaXihjKRu1up5VrYSd69V42vcvoCXP0dOzT0ldBPqFIUxVSG2qZRMPQpNkpTi9faE1XKwvq1bcQhCnmWDfOqGnFeaCWqDnRtwIDAQAB';
+export const ANTOM_PUBLIC_KEY_B64 = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAidjAq+S4pUT/74iD/P5hyGDf1GXEdUm9vtDayuS/NqYEKFZFwXs8l1Gr+xOjdlygb885Lmn2I8AB9R5qR/jf/jdwoXOFJ5eoDDI74ynT/XDNEUrpkbacIGeaBZ0MSoKn/7sX5pyuH0prCJ+OEkxJvfFZxafl7hlPJt1P5nzkPKa5xdswTaCYjj4+W2PdxMYx9DWRM90yUrSela0iE1FLM9SveAfRRizx4wo/F8VTari/T93ndqp7ejT6RlvIYUB3z1jpU+vAoY2yr33vuAraRczy7lJbi/AlPTQs7fB1NtSQFJnu3oT3TdgsAkoed9x5OKbEscFitPbSjtYExcWXzwIDAQAB';
 
 function b64ToBytes(b64) {
   const clean = b64.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
