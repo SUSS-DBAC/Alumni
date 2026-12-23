@@ -12,6 +12,14 @@ export async function onRequestPost({ request, env }) {
   let verified = false;
   try { verified = await verifySignature(content, signature); } catch {}
   console.log('antom notify verified=', verified, rawBody.slice(0, 500));
+  if (verified && env.DB) {
+    try {
+      const n = JSON.parse(rawBody);
+      const status = n.result?.resultStatus === 'S' ? 'paid' : 'failed';
+      await env.DB.prepare('UPDATE registrations SET payment_status=?, payment_method=?, payment_id=?, paid_at=? WHERE id=?')
+        .bind(status, n.paymentMethodType || '', n.paymentId || '', new Date().toISOString(), n.paymentRequestId || '').run();
+    } catch {}
+  }
   const ackBody = JSON.stringify({ result: { resultCode: 'SUCCESS', resultStatus: 'S', resultMessage: 'success' } });
   const responseTime = nowIso();
   const headers = { 'Content-Type': 'application/json', 'client-id': ANTOM_CLIENT_ID, 'response-time': responseTime };
