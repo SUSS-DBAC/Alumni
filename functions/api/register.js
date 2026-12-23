@@ -53,6 +53,10 @@ export async function onRequestPost({ request, env }) {
     } catch {}
   }
 
+  if (f.paymentMethod === 'giving') {
+    return Response.json({ registrationId: id, amountSgd: amount,
+      checkoutUrl: 'https://www.giving.sg/donate/campaign/doctor-of-business-administration-community-dbac-activity-fund-2026' });
+  }
   // Antom hosted checkout session
   const cents = String(Math.round(amount * 100));
   const origin = new URL(request.url).origin;

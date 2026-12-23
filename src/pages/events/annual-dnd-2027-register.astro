@@ -159,8 +159,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </p>
         </div>
         <p class="mt-3 text-center text-sm text-slate-500">
-          <span class="lang-en">Two payment methods: <strong>Credit card via Giving.sg</strong> (donation to the DBAC Activity Fund; link to be announced; tax deduction may apply), <strong>PayNow / Alipay</strong> (processed via the Alipay platform). You will be redirected to a secure checkout.</span>
-          <span class="lang-zh">两种付款方式：<strong>Giving.sg 信用卡捐款</strong>（捐入 DBAC 活动基金，链接待公布，或可扣税）、<strong>PayNow / 支付宝</strong>（通过 Alipay 平台付款）。点下方按钮跳转安全收银台付款。</span>
+          <span class="lang-en">Two payment methods: <strong>Credit card via Giving.sg</strong> (donation to the DBAC Activity Fund; tax deduction may apply), <strong>PayNow / Alipay</strong> (processed via the Alipay platform). You will be redirected to a secure checkout.</span>
+          <span class="lang-zh">两种付款方式：<strong>Giving.sg 信用卡捐款</strong>（捐入 DBAC 活动基金，或可扣税）、<strong>PayNow / 支付宝</strong>（通过 Alipay 平台付款）。点下方按钮跳转安全收银台付款。</span>
         </p>
 
         <button id="payBtn" type="button" class="mt-6 w-full rounded-lg bg-brand-950 px-4 py-3 font-bold text-white">
@@ -256,7 +256,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       calc();$('nameEn').scrollIntoView({behavior:'smooth',block:'center'});$('nameEn').focus({preventScroll:true});
     }));
     if(new URLSearchParams(location.search).get('paid')){alert('付款完成，感谢您的报名！/ Payment completed. Thank you for registering!');}
-    $('givingBtn').addEventListener('click',()=>{alert('Giving.sg 捐款链接待学校公布，公布后此处直接跳转。/ Giving.sg link to be announced.');});
+    $('givingBtn').addEventListener('click',async()=>{
+      if(!$('nameEn').value.trim()&&!$('nameZh').value.trim())return alert('请填写姓名 / Please enter your name');
+      if(!$('email').value.trim())return alert('请填写邮箱 / Please enter your email');
+      if(document.querySelectorAll('.consent:not(:checked)').length)return alert('请勾选三项确认 / Please tick all three boxes');
+      try{const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        nameEn:$('nameEn').value,nameZh:$('nameZh').value,cohort:'',identity:$('identity').value,gradYear:'',
+        email:$('email').value,mobile:($('mobilePrefix').value+' '+$('mobile').value).trim(),
+        ticketType:$('ticketType').value==='guests'?'individual':$('ticketType').value,
+        guestCount:$('ticketType').value==='guests'?Math.max(1,guestN()):0,guestNames:$('guestNames').value,
+        dietary:$('dietary').value,remarks:$('remarks').value,donateAmount:$('donateAmount').value,paymentMethod:'giving'})});
+        const d=await r.json();if(d.checkoutUrl)location.href=d.checkoutUrl;else throw new Error(d.error||'error');
+      }catch(e){alert('提交失败，请重试或联系 sussdba@gmail.com / Submission failed');}
+    });
     $('payBtn').addEventListener('click',async()=>{
       const amt=calc();
       if(!$('nameEn').value.trim()&&!$('nameZh').value.trim())return alert('请填写姓名 / Please enter your name');
