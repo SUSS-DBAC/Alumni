@@ -15,6 +15,8 @@ export async function onRequestPost({ request, env }) {
   const body = JSON.stringify({
     productCode: 'CASHIER_PAYMENT',
     productScene: 'CHECKOUT_PAYMENT',
+    merchantRegion: 'SG',
+    env: { terminalType: 'WEB' },
     paymentRequestId: id,
     paymentAmount: { currency: 'SGD', value: cents },
     paymentRedirectUrl: origin + '/events/annual-dnd-2027-pay-test/?done=1',
@@ -23,6 +25,7 @@ export async function onRequestPost({ request, env }) {
       referenceOrderId: id,
       orderDescription: input.description || 'SUSS DBAC Annual Dinner 2027 (sandbox test)',
       orderAmount: { currency: 'SGD', value: cents },
+      buyer: { referenceBuyerId: 'dbac-test-buyer' },
     },
   });
   const uri = '/ams/sandbox/api/v1/payments/createPaymentSession';
