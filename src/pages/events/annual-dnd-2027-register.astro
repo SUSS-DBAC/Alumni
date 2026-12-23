@@ -30,13 +30,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <p class="mt-2 text-3xl font-extrabold text-brand-950">S$68</p>
         <p class="mt-1 text-sm text-slate-500"><span class="lang-en">per member</span><span class="lang-zh">每位</span></p>
       </div>
-      <div data-ticket="individual" data-guests="1" class="price-card cursor-pointer transition hover:border-brand-950 rounded-xl border border-slate-200 p-5 text-center">
+      <div data-ticket="guests" data-guests="1" class="price-card cursor-pointer transition hover:border-brand-950 rounded-xl border border-slate-200 p-5 text-center">
         <p class="font-bold text-brand-950"><span class="lang-en">With Guests</span><span class="lang-zh">携嘉宾</span></p>
         <p class="mt-2 text-3xl font-extrabold text-brand-950">+S$168</p>
         <p class="mt-1 text-sm text-slate-500"><span class="lang-en">per guest, e.g. you + 1 guest = S$68 + S$168 = S$236 in total</span><span class="lang-zh">每位嘉宾，如本人 + 1 位嘉宾 = S$68 + S$168，两人共 S$236</span></p>
         <p class="mt-2 text-xs text-amber-700"><span class="lang-en">Bringing more than 2 family members/guests? Please contact DBAC to confirm first.</span><span class="lang-zh">携带亲属或嘉宾超过 2 位，请先与 DBAC 联系确认。</span></p>
       </div>
-      <div data-ticket="table" data-guests="0" class="price-card cursor-pointer transition hover:border-brand-950 rounded-xl border-2 border-brand-950 p-5 text-center">
+      <div data-ticket="table" data-guests="0" class="price-card cursor-pointer transition hover:border-brand-950 rounded-xl border border-slate-200 p-5 text-center">
         <p class="font-bold text-brand-950"><span class="lang-en">Table of 10</span><span class="lang-zh">整桌 10 人</span></p>
         <p class="mt-2 text-3xl font-extrabold text-brand-950">S$8,888</p>
         <p class="mt-1 text-sm text-slate-500"><span class="lang-en">you + 9 guests</span><span class="lang-zh">本人 + 9 位嘉宾</span></p>
@@ -92,22 +92,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             </select>
           </label>
           <label class="block">
-            <span class="font-medium text-slate-700"><span class="lang-en">Year of graduation</span><span class="lang-zh">毕业年份</span></span>
-            <input id="gradYear" type="text" placeholder="e.g. 2026" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
-          </label>
-          <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Email</span><span class="lang-zh">电子邮箱</span> *</span>
             <input id="email" type="email" placeholder="name@example.com" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Mobile (WhatsApp)</span><span class="lang-zh">手机号码（WhatsApp）</span> *</span>
-            <input id="mobile" type="tel" placeholder="+65 XXXX XXXX" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <span class="mt-1 flex gap-2"><select id="mobilePrefix" class="rounded-lg border border-slate-300 px-2 py-2"><option>+65</option><option>+86</option><option value="">Other / 其他</option></select><input id="mobile" type="tel" placeholder="XXXX XXXX" class="w-full rounded-lg border border-slate-300 px-3 py-2" /></span>
           </label>
           <label class="block">
             <span class="font-medium text-slate-700"><span class="lang-en">Ticket type</span><span class="lang-zh">票种</span> *</span>
             <select id="ticketType" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
               <option value="individual">Individual / 个人 — S$68</option>
-              <option value="individual">With guests / 携嘉宾 — S$68 + S$168 per guest</option>
+              <option value="guests">With guests / 携嘉宾 — S$68 + S$168 per guest</option>
               <option value="table">Table of 10 / 整桌 10 人 — S$8,888</option>
               <option value="donate">Donate only / 仅捐款 — any amount</option>
             </select>
@@ -116,14 +112,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <span class="font-medium text-slate-700"><span class="lang-en">Donation amount (S$)</span><span class="lang-zh">捐款金额（新元）</span></span>
             <input id="donateAmount" type="number" min="1" placeholder="e.g. 100" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
           </label>
-          <label class="block">
+          <label class="block" style="display:none">
             <span class="font-medium text-slate-700"><span class="lang-en">Number of guests</span><span class="lang-zh">嘉宾人数</span> *</span>
             <select id="guestCount" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
               <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
             </select>
           </label>
-          <label class="block">
-            <span class="font-medium text-slate-700"><span class="lang-en">Guest name(s)</span><span class="lang-zh">嘉宾姓名</span></span>
+          <label class="block" id="guestNamesWrap" style="display:none">
+            <span class="font-medium text-slate-700"><span class="lang-en">Guest name(s) — separate multiple guests with commas, S$168 each</span><span class="lang-zh">嘉宾姓名（多位请用逗号分隔，每位 S$168）</span></span>
             <input id="guestNames" type="text" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
             <span class="mt-1 block rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800"><span class="lang-en">Bringing more than 2 family members or guests? Please contact DBAC (sussdba@gmail.com) to confirm before registering.</span><span class="lang-zh">携带亲属或嘉宾超过 2 位，请先与 DBAC 联系确认（sussdba@gmail.com）再报名。</span></span>
           </label>
@@ -244,17 +240,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   </section>
 <script is:inline>
     const $=id=>document.getElementById(id);
-    function calc(){const t=$('ticketType').value,g=parseInt($('guestCount').value)||0;
+    function guestN(){return $('guestNames').value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean).length;}
+    function calc(){const t=$('ticketType').value,g=t==='guests'?Math.max(1,guestN()):0;
       $('donateWrap').style.display=t==='donate'?'block':'none';
+      $('guestNamesWrap').style.display=t==='guests'?'block':'none';
       let amt=t==='table'?8888:t==='donate'?(Number($('donateAmount').value)||0):68+g*168;
       $('priceLine').textContent=t==='table'?'S$8,888':t==='donate'?'S$'+amt:'S$68'+(g?' + '+g+' × S$168':'');
       $('totalLine').textContent='S$'+amt.toLocaleString();return amt;}
-    ['ticketType','guestCount','donateAmount'].forEach(id=>$(id).addEventListener('input',calc));calc();
+    ['ticketType','guestCount','donateAmount','guestNames'].forEach(id=>$(id).addEventListener('input',calc));calc();
     document.querySelectorAll('.price-card').forEach(c=>c.addEventListener('click',()=>{
       document.querySelectorAll('.price-card').forEach(x=>x.classList.remove('ring-2','ring-brand-950','bg-slate-50'));
       c.classList.add('ring-2','ring-brand-950','bg-slate-50');
       $('ticketType').value=c.dataset.ticket;
-      if(c.dataset.ticket==='individual')$('guestCount').value=c.dataset.guests;
+      
       calc();$('nameEn').scrollIntoView({behavior:'smooth',block:'center'});$('nameEn').focus({preventScroll:true});
     }));
     if(new URLSearchParams(location.search).get('paid')){alert('付款完成，感谢您的报名！/ Payment completed. Thank you for registering!');}
@@ -267,8 +265,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       $('payBtn').disabled=true;$('payBtn').textContent='处理中… / Processing…';
       try{const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
         nameEn:$('nameEn').value,nameZh:$('nameZh').value,cohort:$('cohort').value,identity:$('identity').value,
-        gradYear:$('gradYear').value,email:$('email').value,mobile:$('mobile').value,ticketType:$('ticketType').value,
-        guestCount:$('guestCount').value,guestNames:$('guestNames').value,dietary:$('dietary').value,
+        gradYear:'',email:$('email').value,mobile:($('mobilePrefix').value+' '+$('mobile').value).trim(),ticketType:$('ticketType').value==='guests'?'individual':$('ticketType').value,
+        guestCount:$('ticketType').value==='guests'?Math.max(1,guestN()):0,guestNames:$('guestNames').value,dietary:$('dietary').value,
         remarks:$('remarks').value,donateAmount:$('donateAmount').value})});
         const d=await r.json();if(d.checkoutUrl)location.href=d.checkoutUrl;else throw new Error(d.error||'error');
       }catch(e){alert('提交失败，请重试或联系 sussdba@gmail.com / Submission failed, please retry');$('payBtn').disabled=false;}
