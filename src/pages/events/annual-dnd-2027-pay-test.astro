@@ -11,7 +11,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <p class="mt-2 text-slate-600">测试金额 S$1（真钱小额测试）。点按钮后，下方内嵌 Antom 收银台（正式环境）。</p>
     <button id="pay-btn" class="mt-6 rounded-lg bg-brand-950 px-6 py-3 font-bold text-white">开始测试付款 S$1</button>
     <p id="pay-status" class="mt-4 text-sm text-slate-600"></p>
-    <div id="ckp-embed-wrapper" class="mt-6" style="min-height:720px"></div>
+    <div id="ckp-embed-wrapper" class="mt-6" style="width:100%;min-height:900px"></div>
+  <style>
+    #ckp-embed-wrapper iframe { width: 100% !important; height: 900px !important; border: 0 !important; }
+  </style>
   </section>
   <script src="https://js.antom.com/v2/ams-checkout.js" is:inline></script>
   <script is:inline>
