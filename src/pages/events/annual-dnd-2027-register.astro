@@ -19,8 +19,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <span class="lang-zh">2027 年度晚宴——报名与付款</span>
     </h1>
     <p class="mt-3 leading-relaxed text-slate-600">
-      <span class="lang-en">Reconnect with fellow DBA alumni, students and friends of SUSS. Every registration is a donation to the DBAC Activity Fund. Saturday, 27 February 2027 (time TBC) · Qian Xi (Farrer Park) Restaurant, Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664, near Farrer Park MRT. Registration closes: TBC. Seating is pre-assigned.</span>
-      <span class="lang-zh">与 DBA 校友、同学和 SUSS 师友相聚。每一份报名都是对 DBAC 活动基金的捐赠。2027年2月27日（星期六，时间待定）· 千禧楼（花拉公园），Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664，靠近花拉公园地铁站。报名截止：待定。座位预先安排。</span>
+      <span class="lang-en">Reconnect with fellow DBA alumni, students and friends of SUSS. Registration fees go to the DBAC Activity Fund. Saturday, 27 February 2027 (time TBC) · Qian Xi (Farrer Park) Restaurant, Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664, near Farrer Park MRT. Registration closes: TBC. Seating is pre-assigned.</span>
+      <span class="lang-zh">与 DBA 校友、同学和 SUSS 师友相聚。报名费汇入 DBAC 活动基金。2027年2月27日（星期六，时间待定）· 千禧楼（花拉公园），Civil Service Club @ Tessensohn, 60 Tessensohn Road, Singapore 217664，靠近花拉公园地铁站。报名截止：待定。座位预先安排。</span>
     </p>
 
 
@@ -42,7 +42,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <p class="mt-1 text-sm text-slate-500"><span class="lang-en">you + 9 guests</span><span class="lang-zh">本人 + 9 位嘉宾</span></p>
       </div>
       <div data-ticket="donate" data-guests="0" class="price-card cursor-pointer transition hover:border-brand-950 rounded-xl border border-slate-200 p-5 text-center">
-        <p class="font-bold text-brand-950"><span class="lang-en">Donate Only</span><span class="lang-zh">仅捐赠</span></p>
+        <p class="font-bold text-brand-950"><span class="lang-en">Payment Only</span><span class="lang-zh">仅付款（不参加）</span></p>
         <p class="mt-2 text-3xl font-extrabold text-brand-950"><span class="lang-en">Any amount</span><span class="lang-zh">金额随意</span></p>
         <p class="mt-1 text-sm text-slate-500"><span class="lang-en">can't attend this year</span><span class="lang-zh">今年无法出席</span></p>
       </div>
@@ -101,11 +101,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <option value="individual">Individual / 个人 — S$68</option>
               <option value="guests">With guests / 携嘉宾 — S$68 + S$168 per guest</option>
               <option value="table">Table of 10 / 整桌 10 人 — S$8,888</option>
-              <option value="donate">Donate only / 仅捐赠 — any amount</option>
+              <option value="donate">Payment only / 仅付款 — any amount</option>
             </select>
           </label>
           <label class="block" id="donateWrap" style="display:none">
-            <span class="font-medium text-slate-700"><span class="lang-en">Donation amount (S$)</span><span class="lang-zh">捐赠金额（新元）</span></span>
+            <span class="font-medium text-slate-700"><span class="lang-en">Payment amount (S$)</span><span class="lang-zh">付款金额（新元）</span></span>
             <input id="donateAmount" type="number" min="1" placeholder="e.g. 100" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
           </label>
           <label class="block" style="display:none">
@@ -138,7 +138,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </label>
           <label class="flex items-start gap-2 text-slate-600">
             <input type="checkbox" class="consent mt-1" />
-            <span><span class="lang-en">I understand seating is pre-assigned and all donations are non-refundable.</span><span class="lang-zh">我了解座位预先安排，所有捐赠不予退还。</span></span>
+            <span><span class="lang-en">I understand seating is pre-assigned and all payments are non-refundable.</span><span class="lang-zh">我了解座位预先安排，所有付款不予退还。</span></span>
           </label>
           <label class="flex items-start gap-2 text-slate-600">
             <input type="checkbox" class="consent mt-1" />
@@ -159,8 +159,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </p>
         </div>
         <p class="mt-3 text-center text-sm text-slate-500">
-          <span class="lang-en">Two payment methods: <strong>Credit card via Giving.sg</strong> (donation to the DBAC Activity Fund; tax deduction may apply), <strong>PayNow / Alipay</strong> (processed via the Alipay platform). You will be redirected to a secure checkout.</span>
-          <span class="lang-zh">两种付款方式：<strong>Giving.sg 信用卡捐赠</strong>（捐入 DBAC 活动基金，或可扣税）、<strong>PayNow / 支付宝</strong>（通过 Alipay 平台付款）。点下方按钮跳转安全收银台付款。</span>
+          <span class="lang-en">Two payment methods: <strong>Credit card via Giving.sg</strong> (payment to the DBAC Activity Fund; tax deduction may apply), <strong>PayNow / Alipay</strong> (processed via the Alipay platform). You will be redirected to a secure checkout.</span>
+          <span class="lang-zh">两种付款方式：<strong>Giving.sg 信用卡付款</strong>（付款至 DBAC 活动基金，或可扣税）、<strong>PayNow / 支付宝</strong>（通过 Alipay 平台付款）。点下方按钮跳转安全收银台付款。</span>
         </p>
 
         <button id="payBtn" type="button" class="mt-6 w-full rounded-lg bg-brand-950 px-4 py-3 font-bold text-white">
@@ -171,7 +171,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <span class="lang-en">Pay via Giving.sg (credit card, tax deduction may apply)</span>
           <span class="lang-zh">通过 Giving.sg 付款（信用卡，或可扣税）</span>
         </button>
-        <p class="mt-2 text-xs text-slate-500"><span class="lang-en">On Giving.sg, please donate the exact ticket amount shown above and use the same name as your registration.</span><span class="lang-zh">在 Giving.sg 请按上方应付金额捐赠，姓名与报名一致，方便核对。</span></p>
+        <p class="mt-2 text-xs text-slate-500"><span class="lang-en">On Giving.sg, please pay the exact ticket amount shown above and use the same name as your registration.</span><span class="lang-zh">在 Giving.sg 请按上方应付金额付款，姓名与报名一致，方便核对。</span></p>
         <div class="mt-4 rounded-lg bg-slate-50 p-4">
           <p class="text-sm font-medium text-slate-700"><span class="lang-en">Already paid via Giving.sg? Enter your transaction ID</span><span class="lang-zh">已通过 Giving.sg 付款？回填交易号</span></p>
           <input id="bfEmail" type="email" placeholder="Email / 报名邮箱" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
@@ -181,8 +181,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="mt-6 space-y-2 text-xs leading-relaxed text-slate-500">
           <p>
-            <span class="lang-en">All donations are non-refundable. Donations above S$10 may qualify for tax deduction, subject to IRAS rules and confirmation. A confirmation email will be sent after successful payment; your table number will be sent nearer to the event.</span>
-            <span class="lang-zh">所有捐赠不予退还。超过 10 新元的捐赠或可扣税，以 IRAS 规定及最终确认为准。付款成功后将发送确认邮件，桌号会在活动前另行通知。</span>
+            <span class="lang-en">All payments are non-refundable. Payments via Giving.sg above S$10 may qualify for tax deduction, subject to IRAS rules and confirmation. A confirmation email will be sent after successful payment; your table number will be sent nearer to the event.</span>
+            <span class="lang-zh">所有付款不予退还。通过 Giving.sg 付款超过 10 新元或可扣税，以 IRAS 规定及最终确认为准。付款成功后将发送确认邮件，桌号会在活动前另行通知。</span>
           </p>
           <p>
             <span class="lang-en">Enquiries: sussdba@gmail.com · Organiser: SUSS DBA Alumni &amp; Graduate Student Community (DBAC), 463 Clementi Road, Singapore 599494.</span>
@@ -199,11 +199,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="mt-4 space-y-3">
         <details class="rounded-xl border border-slate-200 p-5">
           <summary class="cursor-pointer font-bold text-brand-950">
-            <span class="lang-en">Why do I register through a donation?</span><span class="lang-zh">为什么报名要通过捐赠？</span>
+            <span class="lang-en">How is my payment used?</span><span class="lang-zh">我的付款如何使用？</span>
           </summary>
           <p class="mt-2 text-sm leading-relaxed text-slate-600">
-            <span class="lang-en">All event funds go through the DBAC Activity Fund at SUSS. Your donation confirms your seat and supports DBAC activities for every student.</span>
-            <span class="lang-zh">DBAC 的活动经费都通过 SUSS 的 DBAC 活动基金管理。您的捐赠既是确认座位，也支持 DBAC 为同学们举办的各项活动。</span>
+            <span class="lang-en">All event funds go through the DBAC Activity Fund at SUSS. Your payment confirms your seat and supports DBAC activities for every student.</span>
+            <span class="lang-zh">DBAC 的活动经费都通过 SUSS 的 DBAC 活动基金管理。您的付款既是确认座位，也支持 DBAC 为同学们举办的各项活动。</span>
           </p>
         </details>
         <details class="rounded-xl border border-slate-200 p-5">
