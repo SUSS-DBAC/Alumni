@@ -4,8 +4,8 @@ export async function onRequestPost({ request, env }) {
   let f = {}; try { f = await request.json(); } catch {}
   if (!f.email || !f.transactionId) return Response.json({ error: 'email and transactionId required' }, { status: 400 });
   const r = await env.DB.prepare(
-    "UPDATE registrations SET payment_method='giving.sg', payment_id=? WHERE email=? AND payment_status='pending'")
-    .bind(String(f.transactionId).slice(0, 100), f.email).run();
+    "UPDATE registrations SET payment_status='paid', payment_method='giving.sg', payment_id=?, paid_at=? WHERE email=? AND payment_status='pending'")
+    .bind(String(f.transactionId).slice(0, 100), new Date().toISOString(), f.email).run();
   if (env.RESEND_API_KEY) {
     try { await fetch('https://api.resend.com/emails', { method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
