@@ -178,6 +178,10 @@ const otherEvents = [...upcoming.slice(1), ...past].slice(0, 2);
             <div class="mt-8">
               <EventCard entry={featuredEvent} featured />
             </div>
+            <a href="https://zlw.world/video" target="_blank" rel="noopener" class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-brand-950 px-5 py-4 text-white hover:opacity-90">
+        <span><span class="lang-en"><strong>🎬 Annual D&amp;D Warm-up Cinema</strong> — a new short film unlocks every week until 27 Feb</span><span class="lang-zh"><strong>🎬 年会热身影院</strong>——每周解锁一支短片，热身到 2 月 27 日晚宴</span></span>
+        <span class="font-bold"><span class="lang-en">Watch →</span><span class="lang-zh">去看片 →</span></span>
+      </a>
             {otherEvents.length > 0 && (
               <div class="mt-6 grid gap-6 md:grid-cols-2">
                 {otherEvents.map((entry) => (
