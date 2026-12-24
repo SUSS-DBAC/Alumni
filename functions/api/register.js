@@ -31,11 +31,11 @@ export async function onRequestPost({ request, env }) {
   await ensureTable(env.DB);
   await env.DB.prepare(`INSERT INTO registrations
     (id, created_at, name_en, name_zh, cohort, identity, grad_year, email, mobile,
-     ticket_type, guest_count, guest_names, dietary, remarks, amount_sgd)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+     ticket_type, guest_count, guest_names, dietary, remarks, amount_sgd, payment_method)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
     .bind(id, nowIso(), f.nameEn || '', f.nameZh || '', f.cohort || '', f.identity || '',
       f.gradYear || '', f.email, f.mobile || '', ticketType, guestCount,
-      f.guestNames || '', f.dietary || '', f.remarks || '', amount).run();
+      f.guestNames || '', f.dietary || '', f.remarks || '', amount, f.paymentMethod === 'giving' ? 'giving.sg' : 'antom').run();
 
   // Email notification (best effort)
   if (env.RESEND_API_KEY) {

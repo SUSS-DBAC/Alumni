@@ -11,6 +11,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <label class="flex items-center gap-1 text-sm"><input id="paidOnly" type="checkbox" checked /> 只看已付款</label>
     </div>
     <p id="summary" class="mt-4 text-sm text-slate-600"></p>
+    <button id="csvPaid" class="mt-2 rounded-lg border border-slate-300 px-3 py-1 text-sm">下载已付款名单 CSV</button>
+    <h2 class="mt-10 text-xl font-bold text-brand-950">Giving.sg 待回填名单（已报名、未回填交易号）</h2>
+    <p id="summary2" class="mt-2 text-sm text-slate-600"></p>
+    <button id="csvPending" class="mt-2 rounded-lg border border-slate-300 px-3 py-1 text-sm">下载待回填名单 CSV</button>
+    <div class="mt-4 overflow-x-auto"><table class="w-full text-left text-sm">
+      <thead><tr class="border-b"><th class="py-2 pr-3">姓名</th><th class="pr-3">邮箱</th><th class="pr-3">手机</th><th class="pr-3">票种</th><th class="pr-3">嘉宾</th><th>金额</th></tr></thead>
+      <tbody id="rows2"></tbody></table></div>
     <div class="mt-4 overflow-x-auto"><table class="w-full text-left text-sm">
       <thead><tr class="border-b"><th class="py-2 pr-3">姓名</th><th class="pr-3">邮箱</th><th class="pr-3">手机</th><th class="pr-3">票种</th><th class="pr-3">嘉宾</th><th class="pr-3">金额</th><th class="pr-3">状态</th><th class="pr-3">方式</th><th>交易号</th></tr></thead>
       <tbody id="rows"></tbody></table></div>
@@ -22,10 +29,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       document.getElementById('summary').textContent='共 '+list.length+' 条，已付款总额 S$'+list.filter(r=>r.payment_status==='paid').reduce((a,r)=>a+(r.amount_sgd||0),0).toLocaleString();
       document.getElementById('rows').innerHTML=list.map(r=>'<tr class="border-b"><td class="py-2 pr-3">'+(r.name_zh||'')+' '+(r.name_en||'')+'</td><td class="pr-3">'+(r.email||'')+'</td><td class="pr-3">'+(r.mobile||'')+'</td><td class="pr-3">'+(r.ticket_type||'')+'</td><td class="pr-3">'+(r.guest_names||'')+'</td><td class="pr-3">S$'+(r.amount_sgd||0)+'</td><td class="pr-3">'+(r.payment_status==='paid'?'✅ 已付款':r.payment_status)+'</td><td>'+(r.payment_method||'')+'</td></tr>').join('');}
     document.getElementById('paidOnly').addEventListener('change',render);
+    function csv(list,name){const head='姓名中文,姓名英文,邮箱,手机,票种,嘉宾,金额,状态,方式,交易号\n';
+      const body=list.map(r=>[r.name_zh,r.name_en,r.email,r.mobile,r.ticket_type,r.guest_names,r.amount_sgd,r.payment_status,r.payment_method,r.payment_id].map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+head+body],{type:'text/csv'}));a.download=name;a.click();}
+    document.getElementById('csvPaid').addEventListener('click',()=>csv(data.filter(r=>r.payment_status==='paid'),'dbac-paid.csv'));
+    document.getElementById('csvPending').addEventListener('click',()=>csv(data.filter(r=>r.payment_status==='pending'&&r.payment_method==='giving.sg'),'dbac-giving-pending.csv'));
     document.getElementById('load').addEventListener('click',async()=>{
       const t=document.getElementById('token').value;
       const r=await fetch('/api/admin/registrations?token='+encodeURIComponent(t));
       const d=await r.json();if(!r.ok)return alert('口令不正确');
-      data=d.registrations;render();});
+      data=d.registrations;render();
+      const pend=data.filter(r=>r.payment_status==='pending'&&r.payment_method==='giving.sg');
+      document.getElementById('summary2').textContent='共 '+pend.length+' 条，应收总额 S$'+pend.reduce((a,r)=>a+(r.amount_sgd||0),0).toLocaleString()+'（拿此名单与 Giving.sg/学校报表核对）';
+      document.getElementById('rows2').innerHTML=pend.map(r=>'<tr class="border-b"><td class="py-2 pr-3">'+(r.name_zh||'')+' '+(r.name_en||'')+'</td><td class="pr-3">'+(r.email||'')+'</td><td class="pr-3">'+(r.mobile||'')+'</td><td class="pr-3">'+(r.ticket_type||'')+'</td><td class="pr-3">'+(r.guest_names||'')+'</td><td>S$'+(r.amount_sgd||0)+'</td></tr>').join('');});
   </script>
 </BaseLayout>
