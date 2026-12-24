@@ -12,15 +12,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
     <p id="summary" class="mt-4 text-sm text-slate-600"></p>
     <button id="csvPaid" class="mt-2 rounded-lg border border-slate-300 px-3 py-1 text-sm">下载已付款名单 CSV</button>
+    <div class="mt-4 overflow-x-auto"><table class="w-full text-left text-sm">
+      <thead><tr class="border-b"><th class="py-2 pr-3">姓名</th><th class="pr-3">邮箱</th><th class="pr-3">手机</th><th class="pr-3">票种</th><th class="pr-3">嘉宾</th><th class="pr-3">金额</th><th class="pr-3">状态</th><th class="pr-3">方式</th><th>交易号</th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
     <h2 class="mt-10 text-xl font-bold text-brand-950">Giving.sg 待回填名单（已报名、未回填交易号）</h2>
     <p id="summary2" class="mt-2 text-sm text-slate-600"></p>
     <button id="csvPending" class="mt-2 rounded-lg border border-slate-300 px-3 py-1 text-sm">下载待回填名单 CSV</button>
     <div class="mt-4 overflow-x-auto"><table class="w-full text-left text-sm">
       <thead><tr class="border-b"><th class="py-2 pr-3">姓名</th><th class="pr-3">邮箱</th><th class="pr-3">手机</th><th class="pr-3">票种</th><th class="pr-3">嘉宾</th><th>金额</th></tr></thead>
       <tbody id="rows2"></tbody></table></div>
-    <div class="mt-4 overflow-x-auto"><table class="w-full text-left text-sm">
-      <thead><tr class="border-b"><th class="py-2 pr-3">姓名</th><th class="pr-3">邮箱</th><th class="pr-3">手机</th><th class="pr-3">票种</th><th class="pr-3">嘉宾</th><th class="pr-3">金额</th><th class="pr-3">状态</th><th class="pr-3">方式</th><th>交易号</th></tr></thead>
-      <tbody id="rows"></tbody></table></div>
   </main>
   <script is:inline>
     let data=[];
