@@ -7,11 +7,13 @@ publishStatus: published
 body_lang: both
 date: 2026-12-18
 location: 'SUSS Connect'
-status: upcoming
+status: past
 image: '/images/jan27-timetable.jpg'
 ---
 
 <div class="lang-en">
+
+**This notice has closed.** The Jan27 course registration window ended on 29 December 2026.
 
 The course add/drop, confirmation and payment period for the **Jan 2027 semester** is open from **18 December 2026, 2:00pm to 29 December 2026, 11:59pm** (Singapore time). Please complete the following within this window:
 
@@ -56,6 +58,8 @@ If you are a UCASS student, please disregard this notice.
 </div>
 
 <div class="lang-zh">
+
+**本通知已截止。**Jan27 学期选课窗口已于 2026 年 12 月 29 日结束。
 
 **2027年1月学期**的课程加退选、确认与学费付款窗口为 **2026年12月18日下午2:00至12月29日晚上11:59**（新加坡时间）。请在窗口期内完成以下事项：
 
